@@ -688,7 +688,16 @@
   position: absolute; left: 55px; top: 134px; width: 181px; height: 72px; min-height: 0;
   display: grid; place-items: center; padding: 0;
 }
-.ps-site.ps-flow-page .rsvp-flow .reply-circle { width: 107.762px; height: 75.6857px; }
+/* Overlay the circle on its answer; it must not become a second grid row. */
+.ps-site.ps-flow-page .rsvp-flow .reply-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 107.762px;
+  height: 75.6857px;
+  pointer-events: none;
+}
 @property --rsvp-circle-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .ps-site.ps-flow-page .rsvp-flow .reply-circle[data-drawing] {
   --rsvp-circle-angle: 0deg;
