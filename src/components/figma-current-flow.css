@@ -1,0 +1,898 @@
+/* Current Figma foundations, 550:11395 / 532:9365. */
+.ps-figma-host.ps-figma-host,
+.ps-figma-host.ps-figma-host .ps-block-event {
+  --fc-000: #fff;
+  --fc-050: #fbfaf8;
+  --fc-100: #f3f2ee;
+  --fc-200: #e9e6e0;
+  --fc-300: #d3d1cb;
+  --fc-600: #686862;
+  --fc-900: #353c31;
+  --block-sans: "Till DM Sans", sans-serif;
+  --block-paper: var(--fc-050);
+  --block-sheet: var(--fc-050);
+  --block-ink: var(--fc-900);
+  --block-muted: var(--fc-600);
+  --block-action: var(--fc-900);
+  --editor-border: var(--fc-300);
+  --block-nav: "P.S. Cutive", serif;
+  color: var(--fc-900);
+  font-family: var(--block-sans);
+}
+[data-typeface="sans"] {
+  --editor-type: "Till DM Sans", sans-serif;
+  --editor-weight: 500;
+}
+.ps-figma-host.ps-figma-host.ps-block-host .ps-host-phone {
+  width: 420px;
+  background: var(--fc-050);
+}
+.ps-figma-host.ps-figma-host.ps-block-host .ps-host-screen {
+  height: 803px;
+  min-height: 0;
+  overflow: auto;
+  background: var(--fc-050);
+}
+.ps-figma-host.ps-figma-host.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen:is(
+    [data-screen="basic"],
+    [data-screen="paper"],
+    [data-screen="typography"],
+    [data-screen="envelope"],
+    [data-screen="shared"]
+  ) {
+  padding: 0;
+  gap: 0;
+  height: 100%;
+  min-height: 0;
+  background: var(--fc-050);
+  display: block;
+}
+.ps-figma-host.ps-figma-host .fc-stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 20px;
+  gap: 0;
+  min-height: 0;
+}
+.ps-figma-host.ps-figma-host button:focus-visible,
+.ps-figma-host.ps-figma-host input:focus-visible,
+.ps-figma-host.ps-figma-host textarea:focus-visible {
+  outline: 2px solid #354c39;
+  outline-offset: 3px;
+}
+.ps-figma-host.ps-figma-host .fc-stage-nav {
+  height: 42px;
+  min-height: 42px;
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+}
+.ps-figma-host.ps-figma-host .fc-stage-nav > button,
+.ps-figma-host.ps-figma-host .fc-extras-nav > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.fc-asset {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.fc-asset > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none !important;
+  max-height: none !important;
+  transform-origin: top left;
+}
+.ps-figma-host.ps-figma-host .fc-button {
+  font: 14px/20px var(--block-nav);
+  border: 1px solid var(--fc-900);
+  background: transparent;
+  color: var(--fc-900);
+  height: 48px;
+  min-width: 122px;
+  padding: 0 22px;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+.ps-figma-host.ps-figma-host .fc-button[data-primary] {
+  background: var(--fc-900);
+  color: var(--fc-050);
+}
+.ps-figma-host.ps-figma-host .fc-stage-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding-top: 20px;
+  margin-top: auto;
+}
+.ps-figma-host.ps-figma-host [data-stage="basic"] .fc-stage-footer .fc-button {
+  width: 100%;
+}
+.ps-figma-host.ps-figma-host .fc-basic-paper {
+  background: var(--fc-000);
+  flex: 1;
+  min-height: 260px;
+  padding: 32px;
+  overflow: auto;
+  margin-bottom: 24px;
+}
+.ps-figma-host.ps-figma-host .fc-basic-paper input {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline-offset: 4px;
+  background: transparent;
+  padding: 0;
+  color: var(--fc-900);
+  border-radius: 0;
+  font: 16px/24px var(--block-sans);
+  box-shadow: none;
+}
+.ps-figma-host.ps-figma-host .fc-basic-paper input::placeholder {
+  color: var(--fc-600);
+  opacity: 1;
+}
+.ps-figma-host.ps-figma-host .fc-basic-paper .fc-event-title {
+  font: 500 24px/32px var(--block-sans);
+  margin: 0 0 18px;
+}
+.ps-figma-host.ps-figma-host .fc-date {
+  display: block;
+  padding: 10px 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  font: 16px/24px var(--block-sans);
+  min-height: 44px;
+}
+.ps-figma-host.ps-figma-host .fc-basic-paper .fc-location {
+  min-height: 44px;
+  margin-top: 4px;
+}
+.ps-figma-host.ps-figma-host .fc-additive-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 30px;
+}
+.ps-figma-host.ps-figma-host .fc-additive-fields button {
+  font: 14px/21px var(--block-sans);
+  background: var(--fc-100);
+  border: 0;
+  border-radius: 20px;
+  min-height: 40px;
+  padding: 9px 14px;
+  max-width: 100%;
+  text-align: left;
+}
+.ps-figma-host.ps-figma-host .fc-additive-fields small {
+  font: 14px/20px var(--block-sans);
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--fc-600);
+}
+.ps-figma-host.ps-figma-host .fc-main-preview {
+  height: 330px;
+  min-height: 190px;
+  flex-shrink: 1;
+  margin: 0 0 26px;
+  position: relative;
+}
+.ps-figma-host.ps-figma-host .fc-main-preview .ps-block-event {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  padding: 32px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: flex-start;
+}
+.ps-figma-host.ps-figma-host .fc-main-preview .ps-block-event-rows {
+  gap: 16px;
+}
+.ps-figma-host.ps-figma-host
+  .fc-main-preview
+  .ps-block-event-rows
+  > :first-child {
+  font-size: 24px;
+  line-height: 32px;
+  margin-bottom: 0;
+}
+.ps-figma-host.ps-figma-host .fc-main-preview .ps-block-event-rows > span {
+  font-size: 16px;
+  line-height: 24px;
+  min-height: 0;
+}
+.ps-figma-host.ps-figma-host .fc-options-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 108px;
+  flex: 1;
+  padding: 2px 2px 12px;
+  scrollbar-width: thin;
+}
+.ps-figma-host.ps-figma-host .fc-options-scroll .ps-block-palette,
+.ps-figma-host.ps-figma-host .fc-extra-appearance .ps-block-palette {
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+}
+.ps-figma-host.ps-figma-host .ps-block-palette button {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+}
+.ps-figma-host.ps-figma-host .fc-materials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  align-items: center;
+  padding: 0 8px;
+}
+.ps-figma-host.ps-figma-host .fc-materials button {
+  height: 108px;
+  min-width: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 4px;
+}
+.ps-figma-host.ps-figma-host .fc-materials button[aria-pressed="true"] {
+  border-color: #354c39;
+  background: #e1e9d733;
+}
+.ps-figma-host.ps-figma-host .fc-plain-sample {
+  width: 126px;
+  height: 82px;
+  display: block;
+  box-shadow: 0 1px 3px #353c3114;
+}
+.ps-figma-host.ps-figma-host .fc-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 28px;
+}
+.ps-figma-host.ps-figma-host .fc-types button {
+  height: 58px;
+  background: transparent;
+  border: 1px solid var(--fc-300);
+  border-radius: 16px;
+  font: var(--editor-weight, 400) 32px/1 var(--editor-type);
+  display: grid;
+  place-items: center;
+}
+.ps-figma-host.ps-figma-host .fc-types button[aria-pressed="true"],
+.ps-figma-host.ps-figma-host .fc-layouts button[aria-pressed="true"] {
+  background: #e1e9d7;
+  border-color: #354c39;
+}
+.ps-figma-host.ps-figma-host .fc-layouts {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ps-figma-host.ps-figma-host .fc-layouts button {
+  width: 89px;
+  height: 71px;
+  background: none;
+  border: 1px solid var(--fc-300);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+}
+.fc-layout-shapes {
+  display: flex;
+  flex-direction: column;
+  width: 65px;
+  gap: 4px;
+}
+.fc-layout-shapes i {
+  height: 4px;
+  width: 60%;
+  background: var(--fc-900);
+  border-radius: 2px;
+}
+.fc-layout-shapes i:first-child {
+  width: 80%;
+  height: 8px;
+  margin-bottom: 10px;
+}
+.fc-layout-shapes[data-layout="right"] {
+  align-items: flex-end;
+}
+.ps-figma-host.ps-figma-host .fc-envelope-title {
+  font: 24px/32px var(--block-nav);
+  text-align: center;
+  margin: 12px -8px 16px;
+}
+.fc-envelope {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+.fc-envelope-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+}
+.fc-envelope-layer {
+  position: absolute;
+  pointer-events: none;
+  line-height: 0;
+}
+.fc-envelope-back {
+  inset: 0;
+}
+.fc-envelope-paper {
+  position: absolute;
+  overflow: hidden;
+}
+.ps-figma-host.ps-figma-host .fc-envelope-paper .ps-block-event {
+  height: 100%;
+  min-height: 0;
+  padding: 30px 24px;
+  border-radius: 0;
+  display: flex;
+  align-items: flex-start;
+  box-shadow: none;
+}
+.ps-figma-host.ps-figma-host .fc-envelope-paper .ps-block-event-rows {
+  gap: 8px;
+}
+.ps-figma-host.ps-figma-host
+  .fc-envelope-paper
+  .ps-block-event-rows
+  > :first-child {
+  font-size: 24px;
+  line-height: 30px;
+  margin-bottom: 16px;
+}
+.ps-figma-host.ps-figma-host .fc-envelope-paper .ps-block-event-rows > span {
+  font-size: 14px;
+  line-height: 20px;
+}
+.fc-envelope:not([data-envelope-color="neutral"]) .fc-envelope-layer {
+  background: var(--envelope-tint);
+  mask: var(--envelope-mask) center/100% 100% no-repeat;
+}
+.fc-envelope:not([data-envelope-color="neutral"]) .fc-envelope-layer .fc-asset {
+  mix-blend-mode: luminosity;
+  opacity: 0.7;
+}
+.ps-figma-host.ps-figma-host [data-stage="envelope"] .fc-options-scroll {
+  margin-top: 24px;
+}
+.ps-figma-host.ps-figma-host .fc-envelope-choice {
+  border: 1px solid #354c39;
+  border-radius: 12px;
+  padding: 4px;
+  background: #e1e9d733;
+}
+.ps-figma-host.ps-figma-host .fc-extras {
+  min-height: 100%;
+  padding: 0 24px 12px;
+  background: linear-gradient(#fbfaf8, #f6f2eb);
+}
+.ps-figma-host.ps-figma-host .fc-extras-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  margin-left: -8px;
+}
+.ps-figma-host.ps-figma-host .fc-extras-title {
+  font: 24px/32px var(--block-nav) !important;
+  text-align: center;
+  margin: 12px 0 32px !important;
+}
+.fc-collage {
+  position: relative;
+  min-height: 210px;
+  margin: 20px 0 14px;
+}
+.fc-collage[data-count="0"] {
+  min-height: 220px;
+}
+.ps-figma-host.ps-figma-host .fc-add-extra {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 140px;
+  border: 1px dashed var(--fc-300);
+  border-radius: 0;
+  background: #ffffff38;
+  transform: rotate(-7deg);
+  margin: 20px 0 0 24px;
+}
+.fc-collage-item {
+  position: absolute;
+  width: 205px;
+  left: 0;
+  top: 30px;
+  transform: rotate(-10deg);
+}
+.fc-collage-item[data-position="0"] {
+  left: 140px;
+  top: 12px;
+  transform: rotate(9deg);
+}
+.fc-collage-item[data-position="1"] {
+  top: 80px;
+  left: 4px;
+  transform: rotate(-8deg);
+}
+.fc-collage[data-count="2"] {
+  min-height: 300px;
+}
+.fc-collage[data-count="3"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+.fc-collage[data-count="3"] :is(.fc-add-extra, .fc-collage-item) {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  margin: 0;
+  transform: none;
+}
+.ps-figma-host.ps-figma-host .fc-collage .ps-block-card {
+  min-height: 145px;
+  padding: 24px 20px;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: 0 2px 5px #353c3110;
+}
+.ps-figma-host.ps-figma-host .fc-collage .ps-block-card-label {
+  display: none;
+}
+.ps-figma-host.ps-figma-host .fc-collage .ps-block-card-note {
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.ps-figma-host.ps-figma-host .fc-extras-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--fc-600);
+}
+.ps-figma-host.ps-figma-host .fc-extras-footer button {
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 14px/20px var(--block-sans);
+  min-height: 44px;
+}
+.ps-figma-host.ps-figma-host .fc-error {
+  font: 14px/20px var(--block-sans);
+  color: #914930;
+  margin: 8px 0;
+}
+/* Bottom sheets keep their actions visible while the tool area scrolls. */
+.ps-figma-host.ps-figma-host.ps-block-host
+  .ps-block-sheet[data-sheet="editor"] {
+  inset: 60px 0 0;
+  height: auto;
+  border-radius: 24px 24px 0 0;
+  overflow: auto;
+  background: var(--fc-050);
+}
+.ps-figma-host.ps-figma-host.ps-block-host .ps-block-editor {
+  padding: 24px 24px 32px;
+  gap: 24px;
+  min-height: 100%;
+  background: var(--fc-050);
+}
+.ps-figma-host.ps-figma-host .ps-block-editor > .ps-block-top {
+  position: sticky;
+  top: -24px;
+  z-index: 4;
+  background: var(--fc-050);
+  padding: 12px 0;
+  min-height: 60px;
+}
+.ps-figma-host.ps-figma-host
+  .ps-block-editor
+  > .ps-block-top
+  > button:last-child {
+  background: var(--fc-900);
+  color: var(--fc-050);
+  border-radius: 24px;
+  padding: 12px 20px;
+  font: 14px/20px var(--block-nav);
+}
+.ps-figma-host.ps-figma-host.ps-block-host textarea.ps-block-note-input {
+  height: 254px;
+  min-height: 220px;
+  max-height: 330px;
+  width: 100%;
+  padding: 36px;
+  font-size: 24px;
+  line-height: 32px;
+  border: 0;
+  border-radius: 0;
+  margin: 20px 0 24px;
+  resize: none;
+  text-align: center;
+  background-color: var(--block-fill);
+}
+.ps-figma-host.ps-figma-host .fc-extra-appearance {
+  margin: 0 -4px;
+}
+.ps-figma-host.ps-figma-host .fc-materials[data-compact] {
+  display: flex;
+  overflow: auto;
+  gap: 12px;
+  padding: 0 2px 10px;
+}
+.ps-figma-host.ps-figma-host .fc-materials[data-compact] button {
+  min-width: 130px;
+  flex: 0 0 130px;
+}
+.ps-figma-host.ps-figma-host .fc-detail-sheet {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--fc-050);
+  border-radius: 24px 24px 0 0;
+}
+.ps-figma-host.ps-figma-host .fc-detail-sheet h2 {
+  font: 24px/32px var(--block-nav);
+  margin: 0;
+}
+.ps-figma-host.ps-figma-host .fc-detail-sheet textarea,
+.ps-figma-host.ps-figma-host .fc-detail-sheet input {
+  font: 16px/24px var(--block-sans);
+  color: var(--fc-900);
+  border: 1px solid var(--fc-300);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fff;
+  width: 100%;
+  min-width: 0;
+}
+.ps-figma-host.ps-figma-host .fc-detail-sheet textarea {
+  height: 108px;
+  resize: vertical;
+}
+.ps-figma-host.ps-figma-host .fc-detail-sheet label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.ps-figma-host.ps-figma-host .fc-remove {
+  align-self: flex-start;
+  font: 14px/20px var(--block-sans);
+  min-height: 44px;
+  background: none;
+  border: 0;
+}
+.ps-figma-host.ps-figma-host .fc-drawing .stationery-board {
+  background: var(--block-fill);
+  border: 0;
+  border-radius: 0;
+}
+.ps-figma-host.ps-figma-host .fc-drawing .ps-block-palette {
+  display: none;
+}
+.ps-figma-host.ps-figma-host
+  .fc-drawing
+  .fc-extra-appearance
+  .ps-block-palette {
+  display: flex;
+}
+/* Material alpha remains intact; color changes update every editing preview immediately. */
+.ps-figma-host.ps-figma-host
+  :is(
+    .ps-block-event,
+    .ps-block-card,
+    textarea.ps-block-note-input
+  )[data-paper="plain"] {
+  background: var(--block-fill, #fff);
+}
+.ps-figma-host.ps-figma-host .ps-block-event[data-color="neutral"] {
+  --block-fill: #fff !important;
+}
+.ps-figma-host.ps-figma-host
+  :is(
+    .ps-block-event,
+    .ps-block-card,
+    textarea.ps-block-note-input
+  )[data-paper="punched"] {
+  background-color: var(--block-fill);
+  background-image: none;
+  background-blend-mode: luminosity;
+  mask: url("/figma-current/punched-row.svg") left top / 100% 36.765px repeat-y;
+  border-radius: 0;
+}
+.ps-figma-host.ps-figma-host
+  :is(
+    .ps-block-event,
+    .ps-block-card,
+    textarea.ps-block-note-input
+  )[data-paper="torn"] {
+  background-color: var(--block-fill);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--block-fill) 82%, transparent),
+    color-mix(in srgb, var(--block-fill) 82%, transparent)
+  ), url("/figma-current/ecf5c90680abe491.svg");
+  background-blend-mode: normal, luminosity;
+  mask: url("/figma-current/ecf5c90680abe491.svg") center/100% 100% no-repeat;
+  border-radius: 0;
+}
+@media (max-width: 700px) {
+  .ps-site.ps-flow-page:has(.ps-figma-host.ps-figma-host) {
+    padding: 0;
+    gap: 0;
+  }
+  .ps-flow-page:has(.ps-figma-host.ps-figma-host) > .ps-brand {
+    display: none;
+  }
+  .ps-site.ps-flow-page .ps-figma-host.ps-figma-host {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+  }
+  .ps-figma-host.ps-figma-host .ps-step-panel {
+    display: none;
+  }
+  .ps-site.ps-flow-page .ps-figma-host.ps-figma-host .ps-host-phone {
+    border: 0;
+    border-radius: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ps-figma-host.ps-figma-host.ps-block-host .ps-status,
+  .ps-figma-host.ps-figma-host.ps-block-host .ps-home-indicator {
+    display: none;
+  }
+  .ps-site .ps-figma-host.ps-figma-host.ps-block-host .ps-host-screen {
+    height: 100dvh;
+    min-height: 0;
+    max-height: none;
+  }
+  .ps-figma-host.ps-figma-host .fc-stage {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .ps-figma-host.ps-figma-host .fc-extras {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 700px) {
+  .ps-figma-host.ps-figma-host .fc-main-preview {
+    height: 38dvh;
+    min-height: 150px;
+    margin-bottom: 16px;
+  }
+  .ps-figma-host.ps-figma-host [data-stage="envelope"] .fc-envelope {
+    zoom: 0.72;
+  }
+  .ps-figma-host.ps-figma-host .fc-basic-paper {
+    margin-bottom: 0;
+    padding: 24px;
+  }
+  .ps-figma-host.ps-figma-host .fc-stage-footer {
+    padding-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-figma-host.ps-figma-host * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.ps-figma-host.ps-figma-host .ps-block-editor {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ps-figma-host.ps-figma-host .ps-block-editor > * {
+  min-width: 0;
+}
+.ps-figma-host.ps-figma-host .fc-options-scroll .ps-block-palette,
+.ps-figma-host.ps-figma-host .fc-extra-appearance .ps-block-palette {
+  background: none;
+  border-radius: 0;
+}
+.ps-figma-host.ps-figma-host .fc-envelope-title {
+  font: 24px/32px var(--block-nav);
+}
+.ps-site .ps-figma-host.ps-figma-host .fc-button {
+  border: 1px solid var(--fc-900);
+  border-radius: 15px;
+}
+.ps-site .ps-figma-host.ps-figma-host .fc-types button,
+.ps-site .ps-figma-host.ps-figma-host .fc-layouts button {
+  border: 1px solid var(--fc-300);
+  border-radius: 16px;
+}
+.ps-site .ps-figma-host.ps-figma-host .fc-materials button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.ps-site
+  .ps-figma-host.ps-figma-host
+  :is(.fc-types, .fc-layouts, .fc-materials)
+  button[aria-pressed="true"] {
+  border-color: #354c39;
+}
+.ps-site .ps-figma-host.ps-figma-host .fc-add-extra {
+  border: 1px dashed var(--fc-300);
+  border-radius: 0;
+}
+.ps-site .ps-figma-host.ps-figma-host .fc-envelope-choice {
+  border: 1px solid #354c39;
+  border-radius: 12px;
+}
+@media (max-width: 360px) {
+  .ps-figma-host.ps-figma-host .fc-stage {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .ps-figma-host.ps-figma-host .fc-materials {
+    gap: 12px;
+    padding: 0;
+  }
+  .ps-figma-host.ps-figma-host .fc-options-scroll .ps-block-palette,
+  .ps-figma-host.ps-figma-host .fc-extra-appearance .ps-block-palette {
+    gap: 6px;
+  }
+  .ps-figma-host.ps-figma-host .fc-collage-item[data-position="0"] {
+    left: auto;
+    right: 0;
+    width: 180px;
+  }
+}
+.ps-figma-host.ps-figma-host .fc-main-preview .ps-block-event {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ps-figma-host.ps-figma-host
+  .fc-drawing[data-paper="punched"]
+  .stationery-board {
+  background-color: var(--block-fill);
+  background-image: none;
+  background-size: 100% 100%;
+  background-blend-mode: luminosity;
+  mask: url("/figma-current/punched-row.svg") left top / 100% 36.765px repeat-y;
+}
+.ps-figma-host.ps-figma-host .fc-drawing[data-paper="torn"] .stationery-board {
+  background-color: var(--block-fill);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--block-fill) 82%, transparent),
+    color-mix(in srgb, var(--block-fill) 82%, transparent)
+  ), url("/figma-current/ecf5c90680abe491.svg");
+  background-size: 100% 100%;
+  background-blend-mode: normal, luminosity;
+  mask: url("/figma-current/ecf5c90680abe491.svg") center/100% 100% no-repeat;
+}
+.ps-figma-host.ps-figma-host .fc-sheet-handle {
+  position: absolute;
+  top: 12px;
+  left: calc(50% - 23.1351px);
+  z-index: 5;
+  pointer-events: none;
+}
+.ps-figma-host.ps-figma-host .ps-block-manage button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  padding: 10px;
+}
+.ps-figma-host.ps-figma-host .fc-extras-nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--fc-050);
+}
+
+/* Center the text block in the usable paper area, clear of the punched edge.
+   Longer copy grows the sheet inside its preview rather than stretching it. */
+.ps-figma-host.ps-figma-host .fc-main-preview {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ps-figma-host.ps-figma-host .fc-main-preview .ps-block-event {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+}
+.ps-figma-host.ps-figma-host .fc-main-preview .ps-block-event[data-paper="punched"] {
+  padding-left: 54px;
+  padding-right: 32px;
+}
+.ps-figma-host.ps-figma-host textarea.ps-block-note-input[data-paper="punched"],
+.ps-figma-host.ps-figma-host .ps-block-card[data-paper="punched"] {
+  padding-left: 54px;
+  padding-right: 32px;
+}
+.ps-figma-host.ps-figma-host textarea.ps-block-note-input {
+  field-sizing: content;
+}
+/* Trim font leading so the visible lettering, including Cutive, is centered.
+   This preserves the layouts of icon, swatch, and multi-line card controls. */
+.ps-site button,
+.ps-site a.button,
+.ps-site [role="button"] {
+  text-box: trim-both cap alphabetic;
+}
+.ps-site .ps-figma-host.ps-figma-host .fc-button {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-site .fc-button-label {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Material thumbnails use the same light paper tone as the editing canvas. */
+.ps-figma-host.ps-figma-host .fc-paper-sample {
+  display: block;
+  background: var(--paper-fill);
+}
+.ps-figma-host.ps-figma-host .fc-paper-sample[data-paper="punched"] {
+  mask: url("/figma-current/9a00344e883e1741.svg") center / 100% 100% no-repeat;
+}
+.ps-figma-host.ps-figma-host .fc-paper-sample[data-paper="torn"] {
+  mask: url("/figma-current/ecf5c90680abe491.svg") center / 100% 100% no-repeat;
+}
+.ps-figma-host.ps-figma-host .fc-paper-sample .fc-asset {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+}

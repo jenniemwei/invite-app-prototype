@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore, useState } from "react";
-import { Copy, ArrowUpRight, Check } from "lucide-react";
+import { Copy, ArrowUpRight, Check, Share2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button, ErrorNotice, Field } from "./ui";
 import { post } from "@/lib/client";
@@ -25,6 +25,22 @@ export function ShareInvitation({
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
+  const canShare = useSyncExternalStore(
+    subscribe,
+    () => typeof navigator.share === "function",
+    () => false,
+  );
+
+  async function share() {
+    setError("");
+    try {
+      await navigator.share({ title: "Your invitation", url });
+    } catch (error) {
+      if ((error as Error).name !== "AbortError") {
+        setError("Sharing couldn’t open. You can copy the link instead.");
+      }
+    }
+  }
 
   async function copy() {
     setError("");
@@ -43,16 +59,18 @@ export function ShareInvitation({
   }
   return (
     <section className="share-panel">
-      <p className="eyebrow">A link just for them</p>
-      <h2>Ready when you are.</h2>
-      <p>
-        Send this invitation in a personal message. Anyone with the link can
-        view and respond to it.
-      </p>
+      <h2>Share the invitation</h2>
+      <p>Anyone with this link can view and reply.</p>
       <Field label="Private invitation link">
         <input readOnly value={url} onFocus={(e) => e.target.select()} />
       </Field>
       <div className="share-actions">
+        {canShare && (
+          <Button secondary onClick={share}>
+            <Share2 size={16} aria-hidden="true" />
+            Share invitation
+          </Button>
+        )}
         <Button onClick={copy}>
           {copied ? (
             <Check size={16} aria-hidden="true" />

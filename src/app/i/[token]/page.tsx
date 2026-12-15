@@ -1,5 +1,4 @@
 import { GuestExperience } from "@/components/guest-experience";
-import { dataMode } from "@/lib/server/config";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Your personal invitation",
@@ -20,13 +19,6 @@ export default async function GuestPage({
       <main id="main" className="guest-main">
         <GuestExperience key={token} token={token} />
       </main>
-      <footer className="guest-footer">
-        <small>
-          {dataMode() === "local"
-            ? "Local web demo · saved on the host’s development server"
-            : "Web prototype · responses saved online"}
-        </small>
-      </footer>
     </div>
   );
 }

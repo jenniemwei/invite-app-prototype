@@ -15,9 +15,6 @@ export default async function HostLayout({
       <main id="main" className="host-main">
         {children}
       </main>
-      <footer className="site-footer">
-        <span>Invitation prototype</span>
-      </footer>
     </>
   );
 }

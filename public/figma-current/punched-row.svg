@@ -1,0 +1,8 @@
+<!-- Repeating row from Figma f071bd86d55c974f.svg. Original hole path and pitch retained. No viewBox: horizontal resizing never scales the hole. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="36.765">
+  <defs><mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="36.765">
+    <rect width="100%" height="36.765" fill="white"/>
+    <path d="M28.2363 27.2236C24.5447 27.2236 21.552 30.2166 21.5518 33.9082C21.5518 37.6 24.5445 40.5928 28.2363 40.5928C31.928 40.5926 34.9209 37.5999 34.9209 33.9082C34.9206 30.2167 31.9278 27.2238 28.2363 27.2236Z" transform="translate(-6.5 -15.5257)" fill="black"/>
+  </mask></defs>
+  <rect width="100%" height="36.765" fill="white" mask="url(#hole)"/>
+</svg>

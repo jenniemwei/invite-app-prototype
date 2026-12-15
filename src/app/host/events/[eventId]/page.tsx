@@ -1,9 +1,11 @@
+import HostHome from "@/app/host/page";
+import { RouteModal } from "@/components/route-modal";
 import Link from "next/link";
-import { Plus, ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
+import { Plus } from "lucide-react";
 import { requireHost } from "@/lib/server/auth";
 import { ownedEvent, hostGuests } from "@/lib/server/service";
 import { formatDate, type RSVP } from "@/lib/domain";
-import { BackLink, Status } from "@/components/ui";
+import { Status } from "@/components/ui";
 import { GuestForm } from "@/components/guest-form";
 import { RefreshButton } from "@/components/host-controls";
 export default async function EventPage({
@@ -23,62 +25,51 @@ export default async function EventPage({
   ];
   return (
     <>
-      <BackLink href="/host">Your events</BackLink>
-      <div className="page-heading compact">
-        <div>
-          <h1>{event.title}</h1>
-          <div className="inline-details">
-            <span>
-              <CalendarDays size={16} aria-hidden="true" />
-              {formatDate(event.startsAt, event.timeZone)}
-            </span>
-            <span>
-              <MapPin size={16} aria-hidden="true" />
-              {event.location}
-            </span>
-          </div>
+      <HostHome />
+      <RouteModal
+        title={event.title}
+        closeHref="/host"
+        closeLabel="Close invitation"
+        returnFocusHref={`/host/events/${eventId}`}
+        wide
+      >
+        <div className="event-modal-details">
+          <p className="inline-details">
+            {formatDate(event.startsAt, event.timeZone)} · {event.location}
+          </p>
+          <RefreshButton />
         </div>
-        <RefreshButton />
-      </div>
-      <div className="stats-grid">
-        {groups.map(([s, label]) => (
-          <div className={`stat stat-${s}`} key={s}>
-            <span>{label}</span>
-            <strong>
-              {guests.filter((g) => g.response.status === s).length}
-            </strong>
-            {s === "yes" && <small>Included in headcount</small>}
-            {s === "maybe" && <small>Not counted yet</small>}
-          </div>
-        ))}
-      </div>
-      <div className="workspace-grid">
-        <section>
-          <div className="section-heading">
-            <h2>
-              Your guests <span className="count">{guests.length}</span>
-            </h2>
-            <a className="text-button" href="#add-guest">
-              <Plus size={16} aria-hidden="true" />
-              Add guest
-            </a>
-          </div>
-          {guests.length ? (
-            <div className="guest-list">
-              {groups.map(([status, label]) => {
-                const rows = guests.filter((g) => g.response.status === status);
-                return rows.length ? (
-                  <section className="guest-group" key={status}>
-                    <h3>{label}</h3>
-                    {rows.map((g) => (
+        <div className="stats-grid">
+          {groups.map(([s, label]) => (
+            <div className={`stat stat-${s}`} key={s}>
+              <span>{label}</span>
+              <strong>
+                {guests.filter((g) => g.response.status === s).length}
+              </strong>
+            </div>
+          ))}
+        </div>
+        <div className="workspace-grid">
+          <section>
+            <div className="section-heading">
+              <h2>Your guests</h2>
+              <a className="text-button" href="#add-guest">
+                <Plus size={16} aria-hidden="true" />
+                Add guest
+              </a>
+            </div>
+            {guests.length ? (
+              <div className="guest-list">
+                {groups.flatMap(([status]) =>
+                  guests
+                    .filter((g) => g.response.status === status)
+                    .map((g) => (
                       <Link
                         key={g.invitation.id}
                         className="guest-row"
+                        scroll={false}
                         href={`/host/events/${eventId}/invitations/${g.invitation.id}`}
                       >
-                        <span className="guest-avatar" aria-hidden="true">
-                          {g.invitation.guestName[0]}
-                        </span>
                         <div className="guest-info">
                           <strong>{g.invitation.guestName}</strong>
                           <small>
@@ -92,43 +83,28 @@ export default async function EventPage({
                           {g.response.note && <p>“{g.response.note}”</p>}
                         </div>
                         <Status status={g.response.status} />
-                        <ArrowUpRight size={16} aria-hidden="true" />
                       </Link>
-                    ))}
-                  </section>
-                ) : null;
-              })}
-            </div>
-          ) : (
-            <div className="panel empty-guests">
-              <h3>The table is yours to fill.</h3>
-              <p>
-                Add your first guest and write them a little note. Their private
-                link will be ready to share.
-              </p>
-            </div>
-          )}
-          <p className="fine-print">
-            Only confirmed guests count toward attendance. No response never
-            becomes a yes.
-          </p>
-        </section>
-        <aside>
-          <section id="add-guest" className="panel">
-            <h2>Invite someone.</h2>
-            <GuestForm eventId={eventId} />
+                    )),
+                )}
+              </div>
+            ) : (
+              <p className="empty-panel">No guests yet.</p>
+            )}
           </section>
-          <div className="deadline-note">
-            <strong>
-              Replies by {formatDate(event.deadline, event.timeZone)}
-            </strong>
-            <p>
-              {event.deadlineReason ||
-                "Guests can ask for time without being counted in."}
-            </p>
-          </div>
-        </aside>
-      </div>
+          <aside>
+            <section id="add-guest" className="panel">
+              <h2>Add a guest</h2>
+              <GuestForm eventId={eventId} />
+            </section>
+            <div className="deadline-note">
+              <strong>
+                Replies by {formatDate(event.deadline, event.timeZone)}
+              </strong>
+              {event.deadlineReason && <p>{event.deadlineReason}</p>}
+            </div>
+          </aside>
+        </div>
+      </RouteModal>
     </>
   );
 }

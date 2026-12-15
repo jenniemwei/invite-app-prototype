@@ -1,0 +1,48 @@
+.figma-envelope-stage { position:absolute; inset:0; display:grid; place-items:center; perspective:900px; }
+.figma-envelope-body { position:relative; width:70%; aspect-ratio:313.4 / 226.535; transition:transform 650ms ease; }
+.figma-envelope-stage[data-variant="pocket"] .figma-envelope-body { width:37%; aspect-ratio:324.4 / 403.4; }
+.figma-envelope-stage[data-variant="petal"] .figma-envelope-body { aspect-ratio:402.4 / 302.4; }
+.figma-envelope-layer { position:absolute; inset:0; transition:transform 700ms cubic-bezier(.3,.05,.2,1); }
+.figma-envelope-layer > img { display:block; width:100%; height:100%; pointer-events:none; }
+.figma-envelope-layer.layer-back { background:transparent; }
+.figma-envelope-insert { position:absolute; inset:9%; display:grid; place-content:center; padding:12%; text-align:center; background:var(--paper,#fffdf6); color:#42483d; font:16px/1.2 var(--env-font,serif); box-shadow:0 2px 5px #242a2412; transition:transform 700ms cubic-bezier(.2,.7,.3,1); }
+.figma-envelope-insert > span { overflow-wrap:anywhere; }
+.figma-envelope-layer.layer-flap { transform-origin:50% 0; }
+.figma-envelope-cord { position:absolute; top:30%; left:0; width:100%; transition:transform 500ms ease,opacity 350ms ease; }
+.figma-envelope-cord img { display:block; width:100%; }
+.figma-envelope-decoration { position:absolute; inset:0; pointer-events:none; transition:opacity 200ms; }
+.figma-envelope-stage[data-open="true"] .figma-envelope-decoration { opacity:0; }
+.figma-envelope-stage[data-open="true"] .layer-flap { transform:rotateX(180deg); }
+.figma-envelope-stage[data-open="true"] .figma-envelope-insert { transform:translateY(-38%); transition-delay:550ms; }
+.figma-envelope-stage[data-open="true"] .figma-envelope-body { transform:translateY(25%) scale(.62); }
+.figma-envelope-stage[data-variant="pocket"][data-open="true"] .figma-envelope-body { transform:translateY(20%) scale(.85); }
+.figma-envelope-stage[data-variant="petal"] .layer-flqp2 { transform-origin:left center; transition-delay:600ms; }
+.figma-envelope-stage[data-variant="petal"] .layer-flap1 { transform-origin:top center; transition-delay:800ms; }
+.figma-envelope-stage[data-variant="petal"] .layer-flap4 { transform-origin:right center; transition-delay:400ms; }
+.figma-envelope-stage[data-variant="petal"] .layer-flap3 { transform-origin:bottom center; transition-delay:200ms; }
+.figma-envelope-stage[data-variant="petal"][data-open="true"] .figma-envelope-body { transform:scale(.50); }
+.figma-envelope-stage[data-variant="petal"][data-open="true"] .layer-flqp2 { transform:rotateY(-180deg); }
+.figma-envelope-stage[data-variant="petal"][data-open="true"] .layer-flap4 { transform:rotateY(180deg); }
+.figma-envelope-stage[data-variant="petal"][data-open="true"] .layer-flap1 { transform:rotateX(180deg); }
+.figma-envelope-stage[data-variant="petal"][data-open="true"] .layer-flap3 { transform:rotateX(-180deg); }
+.figma-envelope-stage[data-variant="petal"][data-open="true"] .figma-envelope-insert { transform:none; }
+.figma-envelope-stage[data-open="true"] .figma-envelope-cord { transform:translateX(45%) rotate(-12deg); opacity:0; }
+.figma-envelope-preview { position:absolute; inset:0; }
+.figma-envelope-preview > .figma-envelope-stage { bottom:36px; }
+.figma-envelope-toggle { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); padding:5px 12px; border:0; background:transparent; color:inherit; font:14px var(--env-font,serif); cursor:pointer; white-space:nowrap; text-decoration:underline; text-underline-offset:4px; }
+.figma-envelope-toggle:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.figma-envelope-mini { display:block; position:relative; width:100%; height:64px; }
+.figma-envelope-mini .figma-envelope-body { width:84%; }
+.figma-envelope-mini [data-variant="pocket"] .figma-envelope-body { width:40%; }
+.figma-envelope-mini .figma-envelope-insert { visibility:hidden; }
+.stationery-custom-preview:has(.figma-envelope-preview) { box-shadow:none; background:#eeeee7; }
+@media (prefers-reduced-motion:reduce) { .figma-envelope-stage *, .figma-envelope-stage { transition:none!important; } }
+
+/* The lifted lid sits behind the card as it leaves the pocket. */
+.figma-envelope-layer { z-index:2; }
+.figma-envelope-layer.layer-back { z-index:1; }
+.figma-envelope-layer.layer-flap { z-index:3; }
+.figma-envelope-stage[data-open="true"] .layer-flap { z-index:0; }
+.figma-envelope-cord { z-index:4; }
+.figma-envelope-stage[data-variant="pocket"][data-open="true"] .figma-envelope-insert { transform:translateY(-62%); }
+.figma-envelope-stage[data-variant="pocket"] .figma-envelope-insert { place-content:start center; padding:14% 8%; font-size:13px; }

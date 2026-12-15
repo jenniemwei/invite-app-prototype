@@ -18,7 +18,9 @@ export function GuestForm({ eventId }: { eventId: string }) {
     setError("");
     try {
       const v = await post<Invitation>(`/api/events/${eventId}/guests`, values);
-      router.push(`/host/events/${eventId}/invitations/${v.id}`);
+      router.push(`/host/events/${eventId}/invitations/${v.id}`, {
+        scroll: false,
+      });
       router.refresh();
     } catch (e) {
       setError((e as Error).message);

@@ -1,6 +1,25 @@
-# Invitations web prototype
+# P.S. invitation app prototype
 
-A host workspace and a mobile guest invitation flow in one Next.js application. The interface uses neutral labels without a product name or logo. The project is independent of the native SwiftUI app in `../Invitations`.
+A mobile-first invitation creation, personalization, opening, and RSVP prototype built with Next.js. The current interface follows the Figma P.S. design system with DM Sans, paper materials, soft paper colors, and visual editing controls.
+
+## Start the P.S. prototype
+
+```sh
+npm install
+npm run dev -- --port 3102
+```
+
+- `http://localhost:3102/` — prototype home.
+- `http://localhost:3102/demo/send` — create an event invitation, customize the experience, then personalize and share individual copies.
+- `http://localhost:3102/demo/open` — sample guest opening and RSVP experience.
+
+The current P.S. flow supports paper and color selection, left/center/right text layouts, optional notes/photos/drawings, individual invitation links, and RSVP replies with optional voice notes. The guest experience supports tapping or swiping through the invitation, changing a response, and keeping the invitation.
+
+Creation drafts and RSVP records in the `/demo` flows are saved in browser local storage. Submitted replies appear on the host's guest screen in the same browser. Cross-device RSVP delivery for these flows is not connected to the backend yet. Invitation links contain a snapshot of the invitation, so use sample content when sharing this prototype.
+
+## Existing backend workspace
+
+The application also includes a separate server-backed host workspace at `/host` and guest links at `/i/[token]`. The sections below describe that workspace and its optional Supabase integration; they do not imply that the current `/demo` RSVP flow has backend delivery.
 
 ## Run locally
 
@@ -17,23 +36,21 @@ The local server persists records in `.data/invitations.json`. A private `.data/
 
 This workspace is currently preloaded with one fictional dinner and two guests: Sam has confirmed and Jamie is ready to respond. No messages were sent.
 
-## Phone preview
+## Desktop and mobile
 
-Use the global **Desktop / Phone** control at the top of any page. Phone mode uses the iPhone 17’s 402 × 874-point display dimensions (1206 × 2622 physical pixels at 3×), scaling the entire frame proportionally to fit smaller windows without changing the app’s layout dimensions, with an independently scrolling screen, status bar, and home indicator. The host and guest layouts respond to the frame width using CSS container queries. It is a web layout preview, not an iOS emulator.
-
-The selection is saved in this browser and shared across tabs. Switching modes preserves the current page and unsaved form fields. Navigation resets the phone screen to the top; guest confirmation also scrolls to the top. The preview chrome lives in `src/components/preview-shell.tsx` and never changes invitation URLs or data access.
+The invitation app fits the browser width. Open the same host URL on desktop or mobile. Guest links open directly in the invitation, without preview controls. The Till then phone demo and Envelope playground are separate from the host workspace.
 
 ## Demonstrate the complete journey
 
 1. Create an event; sample-fill is optional.
 2. Add Jamie and a personal note. Preview the invitation and copy the private link or open the guest experience in a new tab.
 3. Add Sam with a different note and link.
-4. In Jamie’s guest tab, choose yes, need time, or cannot attend; optionally write a response note, then confirm.
+4. In Jamie’s guest tab, swipe or tap to open the envelope. Read the event card and personal note, select **RSVP**, and confirm a reply. The mailing animation plays after the server saves it. The confirmation includes a calendar download.
 5. Return to the event’s host workspace and select **Refresh responses**. Only yes adds to the confirmed headcount.
 6. Open Sam’s link and confirm that it shows Sam’s note and independent response state.
 7. Refresh or reopen a guest link to retrieve the saved answer and change it.
 
-These are real server-persisted responses between browser contexts. There is no Apple App Clip binary, system launch card, or automatic message delivery in this website.
+Hosts can open the device’s share sheet when supported or copy the link into a message. These are real server-persisted responses between browser contexts. There is no Apple App Clip binary, system launch card, or automatic message delivery in this website.
 
 ## Use your phone on the same network
 
@@ -42,6 +59,8 @@ Run `npm run dev -- --hostname 0.0.0.0 --port 3100`. On your Mac, find its Wi-Fi
 This mode is for trusted-network demonstrations with sample content. Host controls are intentionally unauthenticated in local mode and available to anyone who can reach the server; this limitation is documented here. Guest-to-host isolation is enforced for the guest endpoints, but local mode does not claim host privacy. Clipboard APIs can be unavailable on plain HTTP on a LAN: select the displayed URL and copy manually. Physical-phone testing has not yet been performed.
 
 ## Connect Supabase and deploy
+
+The MVP uses the existing Next.js backend to create guest-specific links, load each invite, and save RSVPs across devices. Supabase provides persistent storage and host authentication. Start by having hosts share links themselves. Add an email or SMS provider only if the app needs to deliver messages directly. Before broader rollout, add host controls to revoke or reissue a link, plus rate limiting on public endpoints.
 
 The adapter and SQL schema are implemented. A live Supabase project, credentials, and Vercel deployment have **not** been created or tested.
 

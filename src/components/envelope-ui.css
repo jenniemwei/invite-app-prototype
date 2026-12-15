@@ -1,0 +1,405 @@
+@font-face {
+  font-family: "Envelope Freight";
+  src: url("/till-then/envelope-style/freight-text-book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The two experiences share the playground’s paper, ink, and controls. */
+:where(.env-workbench, [data-invitation-app]) {
+  --env-font: "Envelope Freight", Georgia, serif;
+  --env-ink: #353c31;
+  --env-paper: #f6f6f6;
+  --env-liner: #e7e6c5;
+  --env-line: #b3b8a8;
+  --env-selected: #d4dfbd;
+  --env-wine: #482323;
+  --env-radius: 2px;
+}
+
+[data-invitation-app] {
+  --paper: var(--env-paper);
+  --surface: #fcfbf8;
+  --ink: var(--env-ink);
+  --muted: #5f655a;
+  --accent: var(--env-wine);
+  --sage: #e6eadc;
+  --line: #d2d5ca;
+  --radius: var(--env-radius);
+  --small-radius: var(--env-radius);
+  --radius-large: var(--env-radius);
+  --font-body: var(--env-font);
+  --font-display: var(--env-font);
+  --text-body: 17px;
+  --text-title: 2rem;
+  --text-heading: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body)/1.45 var(--font-body);
+  min-height: calc(100dvh - 66px);
+}
+[data-invitation-app] :is(h1, h2) {
+  letter-spacing: 0;
+}
+[data-invitation-app] :focus-visible {
+  outline: 2px solid var(--env-wine);
+  outline-offset: 3px;
+}
+[data-invitation-app] :is(.button, .text-button) {
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+}
+[data-invitation-app] .button {
+  padding: 9px 15px;
+  border: 1px solid var(--env-line);
+  border-radius: var(--env-radius);
+  background: transparent;
+}
+[data-invitation-app] .button.secondary {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-invitation-app] .button:hover:not(:disabled),
+[data-invitation-app] .text-button:hover:not(:disabled) {
+  background: var(--sage);
+}
+[data-invitation-app] :is(input:not([type="radio"]), textarea) {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--env-line);
+  padding-inline: 3px;
+  background: transparent;
+}
+[data-invitation-app] :is(input:not([type="radio"]), textarea):focus {
+  border-bottom-color: var(--env-wine);
+}
+[data-invitation-app] .field {
+  gap: 2px;
+}
+[data-invitation-app] .field > span {
+  font-size: 16px;
+  font-weight: 400;
+}
+[data-invitation-app] :is(.field > small, .fine-print) {
+  font-size: 14px;
+}
+[data-invitation-app] .app-label {
+  font-weight: 400;
+  font-size: 18px;
+}
+[data-invitation-app] .text-button svg,
+[data-invitation-app] .button svg {
+  flex-shrink: 0;
+}
+
+[data-invitation-app] .site-header {
+  background: transparent;
+}
+[data-invitation-app] :is(.header-inner, .host-main) {
+  max-width: 820px;
+  padding-inline: 22px;
+}
+[data-invitation-app] .host-main {
+  padding-block: clamp(28px, 5vw, 48px);
+}
+[data-invitation-app] .page-heading {
+  align-items: center;
+  flex-flow: row wrap;
+  gap: 14px;
+  margin: 0 0 20px;
+}
+[data-invitation-app] .page-heading h1 {
+  font-size: 2rem;
+}
+[data-invitation-app] .event-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+[data-invitation-app] .event-tile {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+[data-invitation-app] .event-tile:last-child {
+  border-bottom: 1px solid var(--line);
+}
+[data-invitation-app] :is(.event-tile, .guest-row):hover {
+  box-shadow: none;
+  background: var(--sage);
+}
+[data-invitation-app] .tile-body {
+  padding: 15px 4px;
+}
+[data-invitation-app] .tile-title {
+  margin-bottom: 3px;
+}
+[data-invitation-app] .tile-title h2 {
+  font-size: 1.3rem;
+}
+[data-invitation-app] .tile-body p {
+  font-size: 15px;
+  margin: 3px 0 0;
+}
+[data-invitation-app] .empty-panel {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  align-items: start;
+  padding: 22px 0;
+}
+
+[data-invitation-app] .route-modal-overlay {
+  inset: 0;
+  z-index: 40;
+  background: #33281e45;
+}
+[data-invitation-app] .route-modal {
+  width: 500px;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px #30281f22;
+  background: var(--surface);
+}
+[data-invitation-app] .route-modal-wide {
+  width: 820px;
+}
+[data-invitation-app] .route-modal-header {
+  padding: 10px 20px;
+  gap: 8px;
+}
+[data-invitation-app] .route-modal-header h1 {
+  margin-right: auto;
+}
+[data-invitation-app] .route-modal-header h1:focus {
+  outline: none;
+}
+.route-modal-step {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+[data-invitation-app] .route-modal-body {
+  padding: 18px 20px 22px;
+}
+[data-invitation-app] .route-modal-close {
+  border-radius: var(--env-radius);
+}
+@media (max-width: 500px) {
+  [data-invitation-app] .route-modal-overlay {
+    padding: 8px;
+  }
+  [data-invitation-app] :is(.route-modal-header, .route-modal-body) {
+    padding-inline: 15px;
+  }
+  [data-invitation-app] :is(.header-inner, .host-main) {
+    padding-inline: 16px;
+  }
+}
+
+[data-invitation-app] .stat {
+  padding: 10px;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 6px;
+  border: 0;
+}
+[data-invitation-app] .stats-grid {
+  border: 0;
+  border-block: 1px solid var(--line);
+  margin: 0 0 23px;
+  background: transparent;
+}
+[data-invitation-app] .stat-yes {
+  background: transparent;
+}
+[data-invitation-app] .stat strong {
+  font: inherit;
+}
+[data-invitation-app] .stat > span {
+  font-size: 15px;
+}
+[data-invitation-app] .event-modal-details {
+  gap: 4px 16px;
+  margin-bottom: 10px;
+}
+[data-invitation-app] .inline-details {
+  font-size: 15px;
+}
+[data-invitation-app] .section-heading {
+  gap: 9px;
+  margin-bottom: 9px;
+}
+[data-invitation-app] .guest-list {
+  border: 0;
+  border-block: 1px solid var(--line);
+  background: transparent;
+}
+[data-invitation-app] .guest-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 12px 4px;
+}
+[data-invitation-app] .guest-info strong {
+  font-size: 17px;
+  font-weight: 400;
+}
+[data-invitation-app] .guest-info :is(small, p) {
+  font-size: 14px;
+}
+[data-invitation-app] .status {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+}
+[data-invitation-app] .status > span {
+  display: none;
+}
+[data-invitation-app] :is(.panel, .workspace-grid .panel, .empty-guests) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  background: transparent;
+}
+[data-invitation-app] .workspace-grid .form-stack {
+  margin-top: 12px;
+  gap: 12px;
+}
+[data-invitation-app] .deadline-note {
+  padding: 12px 0;
+  font-size: 15px;
+}
+[data-invitation-app] .deadline-note strong {
+  font-weight: 400;
+}
+[data-invitation-app] .share-panel {
+  padding: 0;
+}
+[data-invitation-app] .share-panel h2 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+[data-invitation-app] .share-panel > p:not(.eyebrow) {
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+[data-invitation-app] .share-actions {
+  gap: 5px;
+}
+
+[data-invitation-app] .guest-page {
+  background: linear-gradient(var(--env-paper) 18%, var(--env-liner) 130%);
+  padding-bottom: 28px;
+  min-height: 100dvh;
+}
+[data-invitation-app] .guest-header {
+  padding-block: 15px;
+}
+[data-invitation-app] .guest-envelope-flow > header h1 {
+  font-size: clamp(1.55rem, 5vw, 2rem);
+}
+[data-invitation-app] .invitation-card {
+  border-width: 1px;
+  padding: 24px;
+  box-shadow: 0 7px 18px #30392f13;
+}
+[data-invitation-app] .invitation-card:not([data-template]) {
+  background: #fffdf6;
+  border-color: #d5d4c5;
+}
+[data-invitation-app] .invitation-card .eyebrow {
+  text-transform: none;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: currentColor;
+}
+[data-invitation-app] .invitation-card h1 {
+  font-size: 1.85rem;
+  margin-block: 6px 8px;
+}
+[data-invitation-app] .invited-by {
+  font-size: 15px;
+  color: currentColor;
+}
+[data-invitation-app] .invitation-card blockquote {
+  border-bottom: 0;
+  padding-block: 12px 0;
+  margin-block: 16px;
+  font-size: 18px;
+}
+[data-invitation-app] .event-details {
+  margin-top: 18px;
+  gap: 9px;
+}
+[data-invitation-app] :is(.event-details dd, .event-description) {
+  font-size: 16px;
+}
+[data-invitation-app] .guest-keepsake-switch .button {
+  text-decoration: none;
+}
+[data-invitation-app] .guest-keepsake-switch .button[aria-pressed="true"] {
+  background: transparent;
+  border-bottom-color: var(--env-wine);
+}
+[data-invitation-app] .guest-envelope-actions .button:not(.secondary) {
+  flex: 1 0 100%;
+}
+[data-invitation-app] .guest-return {
+  min-height: 0;
+  margin-top: 10px;
+  padding: 17px 20px;
+}
+[data-invitation-app] .guest-return p {
+  margin-block: 8px;
+}
+[data-invitation-app] .guest-return > span {
+  font-size: 19px;
+}
+[data-invitation-app] .response-form {
+  padding: 20px 0 0;
+}
+[data-invitation-app] .response-choices {
+  gap: 0;
+  margin-block: 12px 20px;
+}
+[data-invitation-app] .response-choice {
+  padding: 11px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+[data-invitation-app] .response-choice.selected {
+  background: var(--env-selected);
+}
+[data-invitation-app] .response-choice strong {
+  font-size: 16px;
+  font-weight: 400;
+}
+[data-invitation-app] .response-choice small {
+  font-size: 14px;
+}
+[data-invitation-app] .completion {
+  padding: 22px 0 0;
+}
+[data-invitation-app] .completion h1 {
+  font-size: 2rem;
+  margin-block: 0 10px;
+}
+[data-invitation-app] .confirmation-summary {
+  border: 0;
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 18px 0;
+  background: transparent;
+}
+[data-invitation-app] .confirmation-summary :is(strong, span, small, p) {
+  font-size: 16px;
+}

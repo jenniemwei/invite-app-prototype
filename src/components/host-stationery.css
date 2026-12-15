@@ -1,0 +1,306 @@
+.stationery-wizard {
+  gap: 13px;
+}
+.stationery-event-options {
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+}
+.stationery-event-options summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+.stationery-event-options .field {
+  margin-top: 10px;
+}
+.stationery-sample-button {
+  justify-self: start;
+}
+.stationery-choices,
+.stationery-editor {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.stationery-choices fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.stationery-choices legend {
+  font-weight: 650;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+.stationery-option-row,
+.stationery-sticker-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.stationery-sticker-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stationery-option,
+.stationery-segment button,
+.stationery-tool-strip button {
+  border: 0;
+  border-radius: var(--env-radius);
+  background: transparent;
+  color: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+.stationery-option {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 7px 3px;
+  font-size: 14px;
+}
+.stationery-segment button {
+  border-bottom: 1px solid transparent;
+}
+.stationery-segment button[aria-pressed="true"] {
+  border-color: var(--env-wine);
+}
+:is(.stationery-option, .stationery-tool-strip button)[aria-pressed="true"] {
+  background: var(--env-selected);
+}
+:is(
+    .stationery-option,
+    .stationery-segment button,
+    .stationery-tool-strip button
+  ):hover:not(:disabled) {
+  background: var(--sage);
+}
+.stationery-template-chip,
+.stationery-envelope-chip {
+  width: 34px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  font:
+    14px Georgia,
+    serif;
+}
+[data-template="classic"] {
+  --paper: #f8efdc;
+  --paper-ink: #513343;
+  --paper-line: #96717a;
+}
+[data-template="garden"] {
+  --paper: #e7ecd9;
+  --paper-ink: #254c39;
+  --paper-line: #72936b;
+}
+[data-template="party"] {
+  --paper: #f3dfef;
+  --paper-ink: #543670;
+  --paper-line: #aa7ebb;
+}
+[data-envelope="wine"] {
+  --cover: #774653;
+  --cover-ink: #ffefe3;
+}
+[data-envelope="parchment"] {
+  --cover: #ecd6ae;
+  --cover-ink: #583c2e;
+}
+[data-envelope="olive"] {
+  --cover: #78906e;
+  --cover-ink: #172c19;
+}
+.stationery-template-chip {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+.stationery-envelope-chip {
+  background: var(--cover);
+  color: var(--cover-ink);
+}
+.stationery-paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-content: center;
+  align-content: center;
+  gap: 7px;
+  padding: 16px;
+  text-align: center;
+}
+.stationery-card-sample {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 0;
+}
+.stationery-card-sample > strong {
+  font: clamp(20px, 5vw, 27px)/1.14 var(--env-font);
+  overflow-wrap: anywhere;
+}
+.stationery-card-sample > small {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.stationery-envelope-sample {
+  background: var(--cover);
+  color: var(--cover-ink);
+}
+.stationery-envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 63%;
+  background: #ffffff35;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.stationery-envelope-address {
+  align-self: end;
+  margin-top: 64px;
+  font: italic 22px var(--env-font);
+}
+.stationery-custom-preview,
+.stationery-board {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 0 auto;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--env-radius);
+  overflow: hidden;
+  box-shadow: 0 6px 16px #30392f19;
+}
+.stationery-custom-preview {
+  width: min(100%, 310px);
+}
+.stationery-board {
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.stationery-board[data-tool="sticker"] {
+  cursor: copy;
+}
+.stationery-marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stationery-marks svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stationery-marks span,
+.stationery-stamp {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff7d9;
+  color: #714c17;
+  line-height: 1;
+}
+.stationery-marks span {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  width: clamp(22px, 8%, 34px);
+  aspect-ratio: 1;
+  font-size: 15px;
+  box-shadow: 0 2px 4px #452e3530;
+}
+.stationery-stamp {
+  width: 25px;
+  height: 25px;
+  font-size: 15px;
+}
+[data-sticker="heart"] {
+  background: #fce0e8;
+  color: #923751;
+}
+[data-sticker="flower"] {
+  background: #e1ebd1;
+  color: #345c37;
+}
+[data-sticker="sparkle"] {
+  background: #ebe1ff;
+  color: #663d92;
+}
+.stationery-segment,
+.stationery-tool-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stationery-segment button {
+  padding: 0 14px;
+  font-size: 16px;
+}
+.stationery-tool-strip button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+.stationery-ink {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.stationery-placement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.stationery-placement p,
+.stationery-editor > p {
+  font-size: 12px;
+}
+.stationery-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+.stationery-footer .button:last-child {
+  flex: 1;
+}
+.stationery-guest-card {
+  position: relative;
+  overflow: hidden;
+}
+.invitation-card.stationery-guest-card {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 0;
+}
+.guest-envelope-paper[data-template] {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+.env-object[data-envelope] .env-back {
+  background: var(--cover);
+}
+.env-object[data-envelope="parchment"] :is(.env-pocket, .env-flap) {
+  filter: grayscale(0.88) sepia(0.62) saturate(0.65) brightness(1.62);
+}
+.env-object[data-envelope="olive"] :is(.env-pocket, .env-flap) {
+  filter: sepia(1) hue-rotate(37deg) saturate(0.62) brightness(0.89);
+}
+.env-envelope-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.env-object[data-open="true"] .env-envelope-decoration {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}

@@ -1,5 +1,6 @@
 import { CalendarDays, MapPin, Clock3 } from "lucide-react";
 import { formatDate, type Event, type Invitation } from "@/lib/domain";
+import { StationeryMarks } from "./stationery-art";
 export function InvitationCard({
   event,
   invitation,
@@ -8,7 +9,11 @@ export function InvitationCard({
   invitation: Pick<Invitation, "guestName" | "personalNote">;
 }) {
   return (
-    <article className="invitation-card">
+    <article
+      className={`invitation-card${event.stationery ? " stationery-guest-card" : ""}`}
+      data-template={event.stationery?.template}
+    >
+      {event.stationery && <StationeryMarks marks={event.stationery.card} />}
       <p className="eyebrow">Invitation for {invitation.guestName}</p>
       <h1>{event.title}</h1>
       <p className="invited-by">You’re invited by {event.hostName}</p>

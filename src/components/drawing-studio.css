@@ -1,0 +1,135 @@
+.drawing-studio {
+  gap: 26px;
+}
+.drawing-surface-picker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  height: 86px;
+}
+.drawing-surface-picker button {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+  color: inherit;
+}
+.drawing-surface-picker .drawing-surface-thumb {
+  position: relative;
+  width: 72px;
+  height: 78px;
+  padding: 0;
+  background: #fff;
+  transform: rotate(-5deg);
+}
+.drawing-surface-picker .drawing-surface-thumb:nth-child(3) {
+  transform: rotate(3deg);
+}
+.drawing-surface-thumb[aria-pressed="true"] {
+  background: var(--ps-neutral, #e6eadc);
+}
+.drawing-thumb-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 275px;
+  height: 298px;
+  transform: scale(0.262);
+  transform-origin: top left;
+  overflow: hidden;
+}
+.ps-host-screen .drawing-studio .stationery-board {
+  width: min(100%, 275px);
+  aspect-ratio: 275 / 320;
+  box-shadow: none;
+  border-radius: 0;
+  background: white;
+}
+.drawing-studio .stationery-board[data-tool="eraser"] {
+  cursor: cell;
+}
+.drawing-studio-tools {
+  position: relative;
+  padding-top: 159px;
+  margin-inline: auto;
+  width: min(100%, 344px);
+}
+.drawing-studio-tools .reply-tools {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.drawing-studio-tools .reply-tools button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.drawing-palette {
+  position: relative;
+  z-index: 1;
+  height: 60px;
+  border-radius: 60px;
+  background: #fff;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drawing-palette button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.drawing-palette button span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+.drawing-palette button img {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+}
+.drawing-studio button:focus-visible {
+  outline: 2px solid var(--ps-neutral-focus, #697759);
+  outline-offset: 4px;
+}
+.drawing-studio-tools .drawing-undo {
+  display: block;
+  margin: 12px auto 0;
+  border: 0;
+  background: transparent;
+  font: 14px var(--ps-sans, sans-serif);
+  cursor: pointer;
+}
+.drawing-undo:disabled {
+  opacity: 0.4;
+}
+.ps-host-screen .till-screen:has(.drawing-studio) {
+  gap: 18px;
+}
+.ps-host-screen .till-screen:has(.drawing-studio) h1 {
+  font-size: 24px;
+  text-align: center;
+  margin: 0;
+}
+.drawing-studio .stationery-sticker-row {
+  gap: 5px;
+}
+@media (max-width: 400px) {
+  .drawing-surface-picker {
+    gap: 16px;
+  }
+  .drawing-studio-tools .reply-tools {
+    transform: translateX(-50%) scale(0.9);
+    transform-origin: center bottom;
+  }
+}

@@ -17,13 +17,15 @@ test("creator modal closes, contains focus, and fits the phone preview", async (
       "The details are shared. Each invitation gets a personal touch.",
     ),
   ).toHaveCount(0);
-  expect(await page.locator("#app-viewport").evaluate((el) => el.inert)).toBe(
-    true,
-  );
+  expect(
+    await page
+      .locator("#app-viewport")
+      .evaluate((el) => (el as HTMLElement).inert),
+  ).toBe(true);
   await page.getByRole("button", { name: "Close invitation creator" }).focus();
   await page.keyboard.press("Shift+Tab");
   await expect(
-    page.getByRole("button", { name: "Create event", exact: true }),
+    page.getByRole("button", { name: "Continue to customize", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
@@ -32,26 +34,27 @@ test("creator modal closes, contains focus, and fits the phone preview", async (
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL("/host");
   await expect(dialog).toHaveCount(0);
-  expect(await page.locator("#app-viewport").evaluate((el) => el.inert)).toBe(
-    false,
-  );
+  expect(
+    await page
+      .locator("#app-viewport")
+      .evaluate((el) => (el as HTMLElement).inert),
+  ).toBe(false);
 
-  await page.getByRole("button", { name: "Phone", exact: true }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
   await page
     .getByRole("link", { name: "Create invitation", exact: true })
     .click();
   await expect(dialog).toBeVisible();
   await page.reload();
   await expect(dialog).toBeVisible();
-  const frame = await page.locator(".device-frame").boundingBox();
-  const bounds = await dialog.boundingBox();
-  expect(bounds!.x).toBeGreaterThan(frame!.x);
-  expect(bounds!.y).toBeGreaterThan(frame!.y);
-  expect(bounds!.x + bounds!.width).toBeLessThan(frame!.x + frame!.width);
-  expect(bounds!.y + bounds!.height).toBeLessThan(frame!.y + frame!.height);
+  const bounds = (await dialog.boundingBox())!;
+  expect(bounds.x).toBeGreaterThan(0);
+  expect(bounds.y).toBeGreaterThan(0);
+  expect(bounds.x + bounds.width).toBeLessThan(390);
+  expect(bounds.y + bounds.height).toBeLessThan(844);
   expect(
     await page
-      .locator(".creator-body")
+      .locator(".route-modal-body")
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
   await page.getByRole("button", { name: "Close invitation creator" }).click();

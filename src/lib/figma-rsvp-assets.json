@@ -1,0 +1,165 @@
+{
+  "577-4518": {
+    "imgPunchedCard": {
+      "src": "/figma-rsvp/b5f57bc1d46dc93b.svg",
+      "width": 283.527,
+      "height": 188.311
+    },
+    "imgEnvelopeOpen": {
+      "src": "/figma-rsvp/420dbe1c83e14a05.svg",
+      "width": 264.056,
+      "height": 322.908
+    },
+    "imgVector151": {
+      "src": "/figma-rsvp/c790cfe76a226965.svg",
+      "width": 107.762,
+      "height": 75.6857
+    }
+  },
+  "577-4668": {
+    "imgUnion": {
+      "src": "/figma-rsvp/d1bef84a8eb9f4cd.svg",
+      "width": 367.779,
+      "height": 451.681
+    },
+    "imgVector151": {
+      "src": "/figma-rsvp/c790cfe76a226965.svg",
+      "width": 107.762,
+      "height": 75.6857
+    },
+    "imgFront2": {
+      "src": "/figma-rsvp/73371bf5c323d0db.svg",
+      "width": 159.257,
+      "height": 265.643
+    },
+    "imgFront1": {
+      "src": "/figma-rsvp/e898b1b62b5de95b.svg",
+      "width": 159.257,
+      "height": 265.643
+    },
+    "imgFront3": {
+      "src": "/figma-rsvp/a9cabb1e0b07ee4c.svg",
+      "width": 366.866,
+      "height": 150.251
+    },
+    "imgGroup19": {
+      "src": "/figma-rsvp/c8a71e63b466170f.svg",
+      "width": 55.6667,
+      "height": 55.6087
+    },
+    "imgSheetHandle": {
+      "src": "/figma-rsvp/46325a72f85dfd2c.svg",
+      "width": 46.2702,
+      "height": 7.78914
+    },
+    "imgGroup10": {
+      "src": "/figma-rsvp/716d325981dc7af9.svg",
+      "width": 97.001,
+      "height": 74.0782
+    },
+    "imgGroup31": {
+      "src": "/figma-rsvp/9c97725fa05a42d6.svg",
+      "width": 93.6679,
+      "height": 74.0672
+    },
+    "imgVector140": {
+      "src": "/figma-rsvp/e72534a930ea815f.svg",
+      "width": 62.3316,
+      "height": 21.6242
+    },
+    "imgGroup": {
+      "src": "/figma-rsvp/c739694e0efa6ca8.svg",
+      "width": 28.3268,
+      "height": 97.5081
+    },
+    "imgGroup1": {
+      "src": "/figma-rsvp/76094c1741997f28.svg",
+      "width": 10.2287,
+      "height": 10.5777
+    },
+    "imgVector141": {
+      "src": "/figma-rsvp/75ff54afd7524a2c.svg",
+      "width": 28.1724,
+      "height": 17.2442
+    },
+    "imgGroup33": {
+      "src": "/figma-rsvp/86b7aaa71b7e2f13.svg",
+      "width": 105.965,
+      "height": 72.4442
+    },
+    "imgVector145": {
+      "src": "/figma-rsvp/826c1d7f89f924dd.svg",
+      "width": 3.1597,
+      "height": 28.627
+    },
+    "imgVector146": {
+      "src": "/figma-rsvp/6dd6aa0cf7f86f64.svg",
+      "width": 3.07985,
+      "height": 42.0711
+    },
+    "imgVector147": {
+      "src": "/figma-rsvp/ca8970dbd236357d.svg",
+      "width": 3.0,
+      "height": 32.1078
+    },
+    "imgVector148": {
+      "src": "/figma-rsvp/7b670b3d5e92f752.svg",
+      "width": 3.43011,
+      "height": 45.371
+    },
+    "imgVector149": {
+      "src": "/figma-rsvp/03f9203869d49927.svg",
+      "width": 3.38581,
+      "height": 32.2621
+    },
+    "imgVector150": {
+      "src": "/figma-rsvp/962d89f80450234e.svg",
+      "width": 32.9063,
+      "height": 19.4976
+    }
+  },
+  "577-4564": {
+    "imgUnion": {
+      "src": "/figma-rsvp/cb37729f33af1cf1.svg",
+      "width": 367.779,
+      "height": 451.681
+    },
+    "imgVector151": {
+      "src": "/figma-rsvp/c790cfe76a226965.svg",
+      "width": 107.762,
+      "height": 75.6857
+    },
+    "imgFront2": {
+      "src": "/figma-rsvp/73371bf5c323d0db.svg",
+      "width": 159.257,
+      "height": 265.643
+    },
+    "imgFront1": {
+      "src": "/figma-rsvp/e898b1b62b5de95b.svg",
+      "width": 159.257,
+      "height": 265.643
+    },
+    "imgFront3": {
+      "src": "/figma-rsvp/a9cabb1e0b07ee4c.svg",
+      "width": 366.866,
+      "height": 150.251
+    },
+    "imgGroup19": {
+      "src": "/figma-rsvp/8a8334330199bd03.svg",
+      "width": 55.6667,
+      "height": 55.6087
+    }
+  },
+  "560-3295": {
+    "imgPunchedCard": {
+      "src": "/figma-rsvp/b5f57bc1d46dc93b.svg",
+      "width": 283.527,
+      "height": 188.311
+    },
+    "imgEnvelopeOpen": {
+      "src": "/figma-rsvp/c8ebdeb6c29260bb.svg",
+      "width": 264.056,
+      "height": 322.908
+    }
+  }
+}

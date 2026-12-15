@@ -17,11 +17,11 @@ export function guardOrigin(req: Request) {
       403,
     );
 }
-export async function body(req: Request) {
-  if (Number(req.headers.get("content-length") || 0) > 16000)
+export async function body(req: Request, maxSize = 16000) {
+  if (Number(req.headers.get("content-length") || 0) > maxSize)
     throw new AppError("This request is too large.", 413);
   const text = await req.text();
-  if (text.length > 16000)
+  if (text.length > maxSize)
     throw new AppError("This request is too large.", 413);
   try {
     return JSON.parse(text);

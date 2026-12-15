@@ -4,6 +4,6 @@ import { api, body, guardOrigin } from "@/lib/server/http";
 export async function POST(req: Request) {
   return api(async () => {
     guardOrigin(req);
-    return createEvent(await requireHost(), await body(req));
+    return createEvent(await requireHost(), await body(req, 112000));
   });
 }

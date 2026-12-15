@@ -62,10 +62,7 @@ export function ResponseForm({
   return (
     <form onSubmit={submit} className="response-form">
       <fieldset disabled={busy}>
-        <legend>What can {detail.event.hostName} plan around?</legend>
-        <p className="muted">
-          A clear answer helps, even if you need more time.
-        </p>
+        <legend>Your reply</legend>
         <div className="response-choices">
           {choices.map((c) => (
             <label

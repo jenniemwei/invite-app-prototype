@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="312" height="185" viewBox="0 0 312 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Envelope folds" clip-path="url(#clip0_0_7)">
+<path id="Vector" d="M1 184L127 80M311 184L185 80" stroke="#9E6B5A" stroke-opacity="0.43"/>
+<path id="Vector_2" d="M1 1H311L175 112C162.333 122.667 149.667 122.667 137 112L1 1Z" fill="#F5D9CE" stroke="#9E6B5A" stroke-opacity="0.5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_7">
+<rect width="312" height="185" fill="white"/>
+</clipPath>
+</defs>
+</svg>

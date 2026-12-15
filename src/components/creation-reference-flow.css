@@ -1,0 +1,462 @@
+/* The three-part creation flow, Figma section 550:11504. */
+.ps-block-host .ps-host-screen .ps-block-host-screen[data-guided] {
+  color: var(--block-ink);
+}
+.ps-block-host .ps-host-screen .ps-block-host-screen .ps-ready-title {
+  text-align: center;
+  font: 20px/27px var(--block-nav);
+  margin: 4px 0 8px;
+}
+.ps-invite-scene {
+  position: relative;
+  min-width: 0;
+}
+.ps-floating-choices {
+  height: 315px;
+  position: relative;
+  z-index: 1;
+}
+.ps-block-host .ps-host-screen .ps-block-host-screen .ps-extra-tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  width: 166px;
+  height: 152px;
+  padding: 25px 24px;
+  border: 1px dashed #dddad4;
+  border-radius: 9px;
+  background: white;
+  color: var(--block-ink);
+  font: 16px/19px var(--block-sans);
+  cursor: pointer;
+  text-align: center;
+}
+.ps-extra-tile img {
+  max-width: none;
+}
+.ps-extra-tile[data-kind="note"] {
+  top: 25px;
+  right: 8%;
+  transform: rotate(6.35deg);
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  .ps-extra-tile[data-kind="note"] {
+  width: 195px;
+  height: 130px;
+  flex-direction: row;
+  padding: 28px;
+  gap: 18px;
+  align-items: flex-start;
+}
+.ps-extra-tile[data-kind="note"] span {
+  padding-top: 7px;
+  white-space: nowrap;
+}
+.ps-extra-tile[data-kind="photo"] {
+  top: 110px;
+  left: 2%;
+  transform: rotate(-4.33deg);
+}
+.ps-extra-tile[data-kind="extra"] {
+  top: 180px;
+  right: 3%;
+  transform: rotate(6.07deg);
+}
+.ps-extra-tile:focus-visible {
+  outline: 2px solid #354c39;
+  outline-offset: 5px;
+  z-index: 3;
+}
+.ps-invite-scene > .ps-envelope-composition {
+  margin-top: -22px;
+}
+.ps-envelope-composition {
+  position: relative;
+  width: 330.578px;
+  height: 403.804px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.ps-envelope-composition > img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  max-width: none;
+}
+.ps-envelope-invitation {
+  position: absolute;
+  top: 81px;
+  left: 50%;
+  width: 239px;
+  transform: translateX(-50%);
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  .ps-envelope-invitation
+  .ps-block-event {
+  width: 354px;
+  min-height: 355px;
+  height: 355px;
+  transform: scale(0.675);
+  transform-origin: left top;
+  margin: 0;
+}
+.ps-envelope-composition[data-variant="personal"] {
+  width: 255.996px;
+  height: 312.702px;
+}
+.ps-envelope-composition[data-variant="personal"] .ps-envelope-invitation {
+  top: 63px;
+  width: 185px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  .ps-envelope-composition[data-variant="personal"]
+  .ps-block-event {
+  transform: scale(0.523);
+}
+.ps-envelope-composition[data-variant="preview"] {
+  width: 275.183px;
+  height: 336.138px;
+}
+.ps-envelope-composition[data-variant="preview"] .ps-envelope-invitation {
+  top: 68px;
+  width: 199px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  .ps-envelope-composition[data-variant="preview"]
+  .ps-block-event {
+  transform: scale(0.562);
+}
+.ps-invite-scene[data-personal] .ps-floating-choices {
+  height: 200px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  .ps-invite-scene[data-personal]
+  .ps-extra-tile {
+  top: 0;
+  left: 5%;
+  right: auto;
+  width: 166px;
+  height: 152px;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 24px;
+  transform: rotate(-4.14deg);
+}
+.ps-invite-scene[data-personal] .ps-extra-tile span {
+  white-space: normal;
+  padding: 0;
+}
+.ps-filled-envelope,
+.ps-copy-preview {
+  display: grid;
+  gap: 32px;
+}
+.ps-filled-envelope > .ps-block-card,
+.ps-copy-preview > .ps-block-card {
+  transform: rotate(-3deg);
+  margin: 0 2px;
+}
+.ps-block-host .ps-host-screen .ps-extra-inline {
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  font: 14px/20px var(--block-nav);
+  cursor: pointer;
+}
+.ps-copy-preview {
+  padding-top: 16px;
+}
+.ps-copy-preview .ps-block-card[data-kind="note"] .ps-block-card-note {
+  font-size: 30px;
+  line-height: 36px;
+}
+.ps-block-host .ps-host-screen [data-screen="shared"] > .ps-block-bottom {
+  margin-top: 0;
+}
+.ps-block-host .ps-host-screen .ps-block-host-screen .ps-sketch-action {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 0;
+  padding: 0 12px;
+  background: transparent;
+  font: 13px/17px var(--block-nav);
+  color: var(--block-ink);
+  cursor: pointer;
+}
+.ps-sketch-action > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  pointer-events: none;
+}
+.ps-sketch-action > span {
+  position: relative;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  [data-stage="appearance"]
+  .ps-sketch-action {
+  min-width: 88px;
+}
+.ps-block-start[data-stage="basic"] .ps-block-start-next {
+  margin: auto auto 16vh;
+}
+.ps-block-start[data-stage="basic"] .ps-block-start-next .ps-sketch-action {
+  width: 146px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen
+  .ps-block-start[data-stage="basic"]
+  .ps-block-start-card {
+  margin-top: 16px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="basic"]
+  .ps-block-event {
+  background: none;
+  padding: 0;
+  min-height: 0;
+  height: auto;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="basic"]
+  .ps-block-event-rows {
+  gap: 8px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="basic"]
+  .ps-block-event-rows
+  textarea {
+  font: 28px/32px var(--block-sans);
+  height: 58px;
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid #353c31;
+  border-radius: 12px;
+  margin: 0;
+  text-align: center;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="basic"]
+  .ps-block-event-rows
+  input {
+  min-height: 42px;
+  background: white;
+  text-align: center;
+}
+/* One stable preview; only the lower options panel scrolls. */
+.ps-block-host .ps-host-screen .ps-block-start[data-stage="appearance"] {
+  min-height: 0;
+  height: calc(100dvh - 48px);
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="appearance"]
+  .ps-block-start-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 16px 0 0;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="appearance"]
+  .ps-block-start-card
+  > .ps-block-event {
+  flex: none;
+  min-height: 0;
+  height: min(355px, 42dvh);
+  width: 100%;
+}
+.ps-block-host .ps-host-screen .ps-minimal-customization[data-inline] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 20px;
+}
+.ps-minimal-customization[data-inline] > .ps-block-palette {
+  flex: none;
+  order: 0;
+  margin: 0;
+}
+.ps-block-host .ps-minimal-customization[data-inline] .ps-editor-tools {
+  position: static;
+  order: 1;
+  flex: none;
+}
+.ps-block-host .ps-minimal-customization[data-inline] .ps-context-sheet {
+  position: static;
+  order: 2;
+  border: 0;
+  padding: 8px 0 24px;
+  border-radius: 0;
+  flex: 1;
+  min-height: 100px;
+  overflow-y: auto;
+}
+.ps-minimal-customization[data-inline]
+  .ps-editor-tools
+  button[aria-pressed="true"] {
+  background: #efefef;
+  border-radius: 4px;
+}
+.ps-minimal-customization[data-inline] .ps-layout-options {
+  margin-bottom: 24px;
+}
+@media (min-width: 701px) {
+  .ps-block-host .ps-host-screen .ps-block-start[data-stage="appearance"] {
+    height: 760px;
+  }
+}
+@media (max-width: 370px) {
+  .ps-floating-choices {
+    transform: scale(0.88);
+    transform-origin: top center;
+    margin-bottom: -25px;
+  }
+  .ps-envelope-composition[data-variant="shared"] {
+    transform: scale(0.86);
+    transform-origin: top center;
+    margin-bottom: -56px;
+  }
+}
+.ps-block-host .ps-block-event-editor:has([data-inline]) {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.ps-block-event-editor:has([data-inline]) > .ps-block-event {
+  flex: none;
+  height: min(355px, 40dvh);
+  min-height: 0;
+}
+.ps-block-event-editor:has([data-inline]) > .ps-block-top {
+  flex: none;
+}
+.ps-block-host .ps-minimal-customization[data-inline] .ps-context-sheet {
+  flex-basis: 0;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-start[data-stage="appearance"]
+  .ps-block-start-card {
+  overflow: hidden;
+}
+.ps-block-host .ps-layout-options button {
+  min-height: 88px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.ps-layout-options .ps-layout-miniature {
+  display: flex;
+  min-height: 71px;
+  padding: 6px;
+  gap: 8px;
+  background: #e9e6e0;
+  border-radius: 4px;
+  justify-content: space-between;
+  color: #353c31;
+}
+.ps-layout-miniature .ps-mini-title {
+  display: block;
+  font: 9px/11px var(--block-serif);
+  text-align: left;
+}
+.ps-layout-miniature[data-layout="center"] .ps-mini-title {
+  text-align: center;
+}
+.ps-layout-miniature .ps-mini-details {
+  gap: 2px;
+  font: 4px/6px var(--block-sans);
+}
+.ps-layout-options .ps-layout-miniature[data-layout="right"],
+.ps-layout-miniature[data-layout="right"] .ps-mini-title {
+  text-align: right;
+  align-items: stretch;
+}
+.ps-layout-options .ps-layout-miniature[data-layout="center"] {
+  align-items: stretch;
+  text-align: center;
+}
+.ps-envelope-invitation {
+  height: 239px;
+}
+.ps-envelope-composition[data-variant="personal"] .ps-envelope-invitation {
+  height: 185px;
+}
+.ps-envelope-composition[data-variant="preview"] .ps-envelope-invitation {
+  height: 199px;
+}
+.ps-block-host
+  .ps-host-screen
+  .ps-block-host-screen[data-guided]
+  .ps-ready-title {
+  font: 20px/27px var(--block-nav);
+}
+.ps-block-host .ps-block-sheet .ps-block-event-editor:has([data-inline]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.ps-block-host .ps-block-event-editor .ps-minimal-customization[data-inline] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 20px;
+}
+.ps-block-host
+  .ps-block-event-editor
+  .ps-minimal-customization[data-inline]
+  .ps-editor-tools {
+  position: static;
+  order: 1;
+  flex: none;
+}
+.ps-block-host
+  .ps-block-event-editor
+  .ps-minimal-customization[data-inline]
+  .ps-context-sheet {
+  position: static;
+  order: 2;
+  border: 0;
+  padding: 8px 0 24px;
+  border-radius: 0;
+  flex: 1 1 0;
+  min-height: 80px;
+  overflow-y: auto;
+}

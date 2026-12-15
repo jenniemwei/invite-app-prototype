@@ -1,4 +1,7 @@
-import { redirect } from "next/navigation";
+import { DemoHome } from "@/components/demo-site";
+export const metadata = {
+  title: "P.S. — intentionally inefficient invitations",
+};
 export default function Home() {
-  redirect("/host");
+  return <DemoHome />;
 }

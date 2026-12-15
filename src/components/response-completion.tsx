@@ -1,5 +1,4 @@
 "use client";
-import { Check, Clock3, Heart } from "lucide-react";
 import { Button } from "./ui";
 import { formatDate, type GuestDetail } from "@/lib/domain";
 export function ResponseCompletion({
@@ -11,16 +10,6 @@ export function ResponseCompletion({
 }) {
   return (
     <section className="completion">
-      <div className="completion-icon" aria-hidden="true">
-        {detail.response.status === "yes" ? (
-          <Check size={32} />
-        ) : detail.response.status === "maybe" ? (
-          <Clock3 size={32} />
-        ) : (
-          <Heart size={32} />
-        )}
-      </div>
-      <p className="eyebrow">Your response is saved</p>
       <h1>
         {detail.response.status === "yes"
           ? "There’s a place for you."

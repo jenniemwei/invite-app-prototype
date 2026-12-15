@@ -206,13 +206,6 @@ hr {
   justify-content: space-between;
   gap: var(--space-lg);
 }
-.header-back {
-  display: none;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 44px;
-  font-size: 0.85rem;
-}
 .header-inner nav {
   display: flex;
   align-items: center;
@@ -957,14 +950,6 @@ hr {
   }
 }
 @container app-viewport (max-width: 700px) {
-  .site-header[data-detail="true"] .host-home-link,
-  .site-header[data-detail="true"] .host-main-nav,
-  .site-header[data-detail="true"] + .host-main > .back-link {
-    display: none;
-  }
-  .site-header[data-detail="true"] .header-back {
-    display: inline-flex;
-  }
   .header-inner {
     padding: 8px 20px;
   }
@@ -1290,8 +1275,8 @@ hr {
   color: var(--ink);
 }
 
-/* Keep the creator overlay inside the simulated device when phone mode is on. */
-.creator-overlay {
+/* Keep route overlays inside the simulated device when phone mode is on. */
+.route-modal-overlay {
   position: fixed;
   inset: 66px 0 0;
   z-index: 20;
@@ -1301,7 +1286,7 @@ hr {
   padding: 24px;
   background: #17251e66;
 }
-.creator-modal {
+.route-modal {
   container: app-viewport / inline-size;
   width: 640px;
   max-width: 100%;
@@ -1315,7 +1300,7 @@ hr {
   overflow: hidden;
   color: var(--ink);
 }
-.creator-header {
+.route-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1324,10 +1309,10 @@ hr {
   border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
-.creator-header h1 {
+.route-modal-header h1 {
   font-size: var(--text-heading);
 }
-.creator-close {
+.route-modal-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1339,19 +1324,148 @@ hr {
   background: transparent;
   color: var(--ink);
 }
-.creator-close:hover {
+.route-modal-close:hover {
   background: var(--sage);
 }
-.creator-body {
+.route-modal-body {
   min-height: 0;
   padding: 20px;
   overflow: auto;
   overscroll-behavior: contain;
 }
-[data-preview="phone"] .creator-overlay {
+[data-preview="phone"] .route-modal-overlay {
   inset: 48px 0 23px;
   padding: 12px;
 }
 @media (max-width: 600px) {
-  .creator-overlay { padding: 12px; }
+  .route-modal-overlay {
+    padding: 12px;
+  }
+}
+
+.route-modal-wide {
+  width: 960px;
+}
+.route-modal-header h1 {
+  overflow-wrap: anywhere;
+}
+.event-modal-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.event-modal-details .inline-details {
+  margin-top: 0;
+}
+@container app-viewport (max-width: 700px) {
+  .event-modal-details {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@container app-viewport (max-width: 700px) {
+  .route-modal-body .guest-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 18px 12px;
+  }
+  .route-modal-body .guest-info {
+    min-width: 0;
+  }
+  .route-modal-body .guest-row > svg {
+    display: none;
+  }
+}
+
+/* Prototype destinations sit outside the invitation app. */
+.prototype-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-left: 1px solid var(--line);
+  margin-left: 8px;
+  padding-left: 16px;
+}
+.prototype-tabs a {
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.prototype-tabs a:hover {
+  background: #f0f2eb;
+}
+.prototype-tabs a[aria-current="page"] {
+  background: #eaf0e7;
+  color: var(--ink);
+  font-weight: 600;
+}
+.effects-viewport {
+  min-height: calc(100dvh - 66px);
+}
+@media (max-width: 700px) {
+  .preview-toolbar {
+    flex-wrap: wrap;
+  }
+  .preview-title {
+    flex-wrap: wrap;
+  }
+  .prototype-tabs {
+    margin-left: 0;
+    padding-left: 8px;
+  }
+  .prototype-tabs a {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+[data-till-preview="true"] .device-status,
+[data-till-preview="true"] .device-home { background: #f1eee7; }
+[data-till-preview="true"] .device-status {
+  height: 46px; padding: 0 29px; color: #292621; font: 600 14px/1 "Till DM Sans", sans-serif;
+}
+[data-till-preview="true"] .device-home { height: 32px; }
+[data-till-preview="true"] .device-home span { width: 128px; background: #292621; }
+[data-till-preview="true"]:has([data-till-screen][data-tone="dark"]) .device-status { background: #33382c; color: #f1eee7; }
+[data-till-preview="true"]:has([data-till-screen][data-tone="home"]) .device-status,
+[data-till-preview="true"]:has([data-till-screen][data-tone="home"]) .device-home { background: #f5f4f1; }
+[data-till-preview="true"] .device-signals img:first-child,
+[data-till-preview="true"]:has([data-till-screen][data-tone="dark"]) .device-signals img:last-child { display: none; }
+[data-till-preview="true"]:has([data-till-screen][data-tone="dark"]) .device-signals img:first-child { display: block; }
+
+[data-till-screen] .button {
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 15px;
+  color: white;
+  background: var(--till-olive);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: none;
+}
+
+[data-till-screen] .button.secondary {
+  background: #fff;
+  color: var(--till-ink);
+}
+
+[data-till-screen] .button[data-till-quiet] {
+  color: var(--till-olive);
+  background: transparent;
+}
+
+[data-till-screen] [data-till-new-event] .button {
+  min-height: 48px;
+  padding-inline: 28px;
 }

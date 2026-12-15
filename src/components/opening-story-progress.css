@@ -1,0 +1,54 @@
+.opening-story-progress {
+  position: absolute;
+  z-index: 30;
+  top: 8px;
+  left: 24px;
+  right: 24px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  height: 4px;
+  pointer-events: none;
+  color: var(--ps-color-ink, #353c31);
+}
+.opening-story-track {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.opening-story-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0.14;
+}
+.opening-story-fill {
+  display: block;
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transition: width 220ms ease;
+}
+.opening-story-progress[data-opening] .opening-story-fill[data-current] {
+  animation: opening-story-reveal 1150ms ease-out both;
+}
+@keyframes opening-story-reveal {
+  from {
+    width: 55%;
+  }
+  to {
+    width: 90%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-story-fill {
+    transition: none;
+  }
+  .opening-story-progress[data-opening] .opening-story-fill[data-current] {
+    animation: none;
+  }
+}

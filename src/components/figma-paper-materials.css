@@ -1,0 +1,35 @@
+/* Paper treatments shared by the editing canvas and the received invitation. */
+.ps-site
+  .ps-block-recipient
+  :is(.ps-block-event, .ps-block-card)[data-paper="plain"] {
+  background: var(--block-fill);
+}
+.ps-site
+  .ps-block-recipient
+  :is(.ps-block-event, .ps-block-card)[data-color="neutral"] {
+  --block-fill: #fff !important;
+}
+.ps-site
+  .ps-block-recipient
+  :is(.ps-block-event, .ps-block-card)[data-paper="punched"] {
+  background-color: var(--block-fill);
+  background-image: none;
+  background-blend-mode: luminosity;
+  mask: url("/figma-current/punched-row.svg") left top / 100% 36.765px repeat-y;
+}
+.ps-site
+  .ps-block-recipient
+  :is(.ps-block-event, .ps-block-card)[data-paper="torn"] {
+  background-color: var(--block-fill);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--block-fill) 82%, transparent),
+    color-mix(in srgb, var(--block-fill) 82%, transparent)
+  ), url("/figma-current/ecf5c90680abe491.svg");
+  background-blend-mode: normal, luminosity;
+  mask: url("/figma-current/ecf5c90680abe491.svg") center/100% 100% no-repeat;
+}
+
+.ps-site .ps-block-recipient :is(.ps-block-event, .ps-block-card)[data-paper="punched"] {
+  padding-left: 54px;
+  padding-right: 32px;
+}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { stationerySchema, type Stationery } from "./stationery";
 
 export type RSVP = "unanswered" | "yes" | "maybe" | "no";
 export type Event = {
@@ -12,6 +13,7 @@ export type Event = {
   location: string;
   deadline: string;
   deadlineReason: string;
+  stationery?: Stationery | null;
   createdAt: string;
 };
 export type Invitation = {
@@ -98,6 +100,7 @@ export const eventInput = z.object({
     }
   }, "Choose a valid time zone."),
   deadlineReason: text(400),
+  stationery: stationerySchema.optional(),
 });
 export const guestInput = z.object({
   guestName: text(80).min(1, "Add a guest name."),
