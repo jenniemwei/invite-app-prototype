@@ -4,6 +4,7 @@ import { blockColorNames } from "./demo-block-styles";
 
 // Sample copy from the current Figma invitation and note screens.
 export const demoHostName = "Jennie";
+export const demoSchedule = { dateISO: "2026-12-12", timeISO: "14:00" };
 export const demoNote = "Looking forward to seeing everyone <3";
 export const demoEvent = {
   title: "Jennie’s Housewarming",

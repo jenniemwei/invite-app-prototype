@@ -326,7 +326,6 @@ export function FigmaCreationStage({
             aria-label="Event name"
             placeholder="Event name"
             maxLength={100}
-            required
             value={value.title}
             onChange={(e) => onChange({ ...value, title: e.target.value })}
           />
@@ -344,7 +343,6 @@ export function FigmaCreationStage({
             aria-label="Location"
             placeholder="Location"
             maxLength={100}
-            required
             value={value.location}
             onChange={(e) => onChange({ ...value, location: e.target.value })}
           />

@@ -31,6 +31,7 @@ import {
   comparableInvitation,
   defaultEventBlock,
   demoExtrasSchema,
+  demoSchedule,
   emptyDemoExtras,
   eventBlockSchema,
   invitationLink,
@@ -684,7 +685,16 @@ export function DemoHost() {
                 : go(creationStages[creationStages.indexOf(screen) - 1])
             }
             onNext={() => {
-              storeEvent(eventDraft, () =>
+              const event = screen === "basic"
+                ? {
+                    ...eventDraft,
+                    title: eventDraft.title.trim() || defaultEventBlock.title,
+                    date: eventDraft.date.trim() || defaultEventBlock.date,
+                    location: eventDraft.location.trim() || defaultEventBlock.location,
+                    ...(!eventDraft.date.trim() ? demoSchedule : {}),
+                  }
+                : eventDraft;
+              storeEvent(event, () =>
                 go(
                   screen === "envelope"
                     ? "shared"
