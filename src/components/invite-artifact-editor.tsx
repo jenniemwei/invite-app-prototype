@@ -13,7 +13,6 @@ import { FigmaAppearanceControls } from "./figma-creation-flow";
 export function EditableArtifact({
   value,
   audience,
-  event,
   onChange,
   onLoadingChange,
   onPhotoChange,
@@ -69,11 +68,6 @@ export function EditableArtifact({
           }
         >
           <DrawingEditor
-            {...event}
-            illustrated
-            blankPaper
-            cardOnly
-            blockMode
             design={{ ...initialStationery, card: value.marks }}
             update={(change) =>
               onChange({

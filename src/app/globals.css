@@ -1433,14 +1433,14 @@ hr {
 }
 [data-till-preview="true"] .device-home { height: 32px; }
 [data-till-preview="true"] .device-home span { width: 128px; background: #292621; }
-[data-till-preview="true"]:has([data-till-screen][data-tone="dark"]) .device-status { background: #33382c; color: #f1eee7; }
-[data-till-preview="true"]:has([data-till-screen][data-tone="home"]) .device-status,
-[data-till-preview="true"]:has([data-till-screen][data-tone="home"]) .device-home { background: #f5f4f1; }
+[data-till-preview="true"]:has([data-ps-flow-screen][data-tone="dark"]) .device-status { background: #33382c; color: #f1eee7; }
+[data-till-preview="true"]:has([data-ps-flow-screen][data-tone="home"]) .device-status,
+[data-till-preview="true"]:has([data-ps-flow-screen][data-tone="home"]) .device-home { background: #f5f4f1; }
 [data-till-preview="true"] .device-signals img:first-child,
-[data-till-preview="true"]:has([data-till-screen][data-tone="dark"]) .device-signals img:last-child { display: none; }
-[data-till-preview="true"]:has([data-till-screen][data-tone="dark"]) .device-signals img:first-child { display: block; }
+[data-till-preview="true"]:has([data-ps-flow-screen][data-tone="dark"]) .device-signals img:last-child { display: none; }
+[data-till-preview="true"]:has([data-ps-flow-screen][data-tone="dark"]) .device-signals img:first-child { display: block; }
 
-[data-till-screen] .button {
+[data-ps-flow-screen] .button {
   width: 100%;
   justify-content: center;
   min-height: 52px;
@@ -1455,17 +1455,17 @@ hr {
   box-shadow: none;
 }
 
-[data-till-screen] .button.secondary {
+[data-ps-flow-screen] .button.secondary {
   background: #fff;
   color: var(--till-ink);
 }
 
-[data-till-screen] .button[data-till-quiet] {
+[data-ps-flow-screen] .button[data-till-quiet] {
   color: var(--till-olive);
   background: transparent;
 }
 
-[data-till-screen] [data-till-new-event] .button {
+[data-ps-flow-screen] [data-till-new-event] .button {
   min-height: 48px;
   padding-inline: 28px;
 }

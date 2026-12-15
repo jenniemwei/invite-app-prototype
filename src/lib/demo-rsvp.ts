@@ -83,3 +83,16 @@ export function replyExtraFilled(extra: ReplyExtra) {
   if (extra.type === "photo") return Boolean(extra.photo);
   return false;
 }
+
+export type ReplyStep =
+  "reply" | "ps" | "draw" | "tuck" | "sending" | "sent" | "guestlist" | "end";
+export const replySteps: string[] = [
+  "reply",
+  "ps",
+  "draw",
+  "tuck",
+  "sending",
+  "sent",
+  "guestlist",
+  "end",
+];

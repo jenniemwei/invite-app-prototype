@@ -5,7 +5,7 @@
   left: 24px;
   right: 24px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   height: 4px;
   pointer-events: none;

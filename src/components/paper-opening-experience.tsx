@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Grid2X2, Send, Users } from "lucide-react";
+import { Grid2X2, Layers } from "lucide-react";
 import {
   useEffect,
   useRef,
@@ -119,13 +119,11 @@ export function PaperOpeningExperience({
   invitation,
   onOpen,
   onReply,
-  onRewind,
 }: {
   step: "sealed" | "opening" | "contents";
   invitation?: DemoInvitation;
   onOpen: () => void;
   onReply: () => void;
-  onRewind: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const identity = replyIdentity(invitation);
@@ -133,21 +131,15 @@ export function PaperOpeningExperience({
   const [scale, setScale] = useState(1);
   const [viewportHeight, setViewportHeight] = useState(831);
   const [gallery, setGallery] = useState(true);
-  const [showGuests, setShowGuests] = useState(false);
   const [index, setIndex] = useState(0);
   const [pull, setPull] = useState(0);
-  const [drag, setDrag] = useState(0);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
-  const gridButton = useRef<HTMLButtonElement>(null);
-  const guestHeading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (showGuests) guestHeading.current?.focus({ preventScroll: true });
-  }, [showGuests]);
   useEffect(() => {
     const element = host.current;
     if (!element) return;
     const resize = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width <= 0 || entry.contentRect.height <= 0) return;
       setScale(entry.contentRect.width / 402);
       setViewportHeight(entry.contentRect.height);
     });
@@ -208,7 +200,6 @@ export function PaperOpeningExperience({
     );
   }
   function openInvitation() {
-    setShowGuests(false);
     setGallery(true);
     setIndex(0);
     setPull(0);
@@ -217,16 +208,14 @@ export function PaperOpeningExperience({
   function select(i: number) {
     setIndex(i);
     setGallery(false);
-    setDrag(0);
     host.current?.querySelector<HTMLElement>(".po-canvas")?.focus({ preventScroll: true });
   }
   function next(delta: number) {
     if (delta > 0 && index === labels.length - 1) {
-      setShowGuests(true);
+      onReply();
       return;
     }
     setIndex((i) => Math.max(0, Math.min(labels.length - 1, i + delta)));
-    setDrag(0);
   }
   function begin(e: React.PointerEvent<HTMLElement>) {
     if (!e.isPrimary || e.button !== 0) return;
@@ -236,7 +225,6 @@ export function PaperOpeningExperience({
   }
   function cancel() {
     pointer.current = null;
-    setDrag(0);
     setPull(0);
     suppressClick.current = true;
   }
@@ -246,23 +234,15 @@ export function PaperOpeningExperience({
       if (delta > 0) openInvitation();
       return;
     }
-    if (showGuests) {
-      if (delta > 0) onReply();
-      else {
-        setShowGuests(false);
-        setGallery(false);
-        setIndex(labels.length - 1);
-      }
-    } else if (gallery) {
-      if (delta > 0) select(0);
-      else onRewind();
+    if (gallery) {
+      if (delta > 0) select(index);
     } else if (delta < 0 && index === 0) setGallery(true);
     else next(delta);
   }
   const swipe = useSwipeNavigation(navigate, step === "contents");
   const availableHeight = viewportHeight / scale;
   const canvasHeight =
-    gallery && !showGuests && step === "contents"
+    gallery && step === "contents"
       ? Math.max(
           availableHeight,
           labels.length > 4
@@ -281,7 +261,6 @@ export function PaperOpeningExperience({
       }
       data-phase={step}
       data-gallery={gallery}
-      data-guests={showGuests}
       data-sample={!invitation || undefined}
       style={{ "--po-scale": scale } as CSSProperties}
     >
@@ -332,13 +311,13 @@ export function PaperOpeningExperience({
         }
       >
         <OpeningStoryProgress
-          stage={step !== "contents" ? 0 : showGuests ? 3 : gallery ? 1 : 2}
+          stage={step !== "contents" ? 0 : gallery ? 1 : 2}
           progress={
             step === "sealed"
               ? 0.2 + pull * 0.35
               : step === "opening"
                 ? 0.9
-                : !gallery && !showGuests
+                : !gallery
                   ? 0.5 + index / (labels.length * 2)
                   : 0.5
           }
@@ -423,106 +402,22 @@ export function PaperOpeningExperience({
         {step === "opening" && (
           <section className="po-reveal" aria-label="Opening your invitation">
             <Art name="turn.png" width={381} height={281} className="po-turn" />
-            <div className="po-reveal-papers" aria-hidden="true">
-              {blocks.length > 1 && (
-                <Art
-                  name="torn.png"
-                  width={265}
-                  height={209}
-                  className="po-reveal-torn"
-                />
-              )}
-              {blocks.length > 0 && (
-                <Art
-                  name="punched.png"
-                  width={268}
-                  height={192}
-                  className="po-reveal-punched"
-                />
-              )}
-              <OpenEnvelope>{eventCard}</OpenEnvelope>
-            </div>
           </section>
         )}
-        {step === "contents" && (
+        {(step === "contents" || step === "opening") && (
           <>
-            <div className="po-toolbar">
-              <button
-                type="button"
-                ref={gridButton}
-                aria-label="All keepsakes"
-                aria-pressed={gallery && !showGuests}
-                onClick={() => {
-                  setShowGuests(false);
-                  setGallery(showGuests ? true : !gallery);
-                }}
-              >
-                <Grid2X2 size={22} />
-              </button>
-              <button
-                type="button"
-                aria-label="Guest overview"
-                aria-pressed={showGuests}
-                onClick={() => setShowGuests((v) => !v)}
-              >
-                <Users size={22} />
-              </button>
-              <button type="button" aria-label="Reply" onClick={onReply}>
-                <Send size={22} />
-              </button>
-            </div>
-            {showGuests ? (
-              <section className="po-guests" aria-label="Guest overview">
-                {submittedAnswer && <p className="po-rsvp-status" role="status">Your RSVP: {submittedAnswer}</p>}
-                {[
-                  {
-                    title: "Who’s going",
-                    names: [...(invitation ? [] : ["Sophia", "Meera", "Steven"]), ...(submittedAnswer === "Going" ? ["You"] : [])],
-                  },
-                  {
-                    title: "Waiting on...",
-                    names: [...(invitation ? [] : ["Brenda", "Julia"]), ...(!submittedAnswer ? ["You"] : [])],
-                  },
-                ].map((group, groupIndex) => (
-                  <div className="po-guest-group" key={group.title}>
-                    <h2
-                      ref={groupIndex === 0 ? guestHeading : undefined}
-                      tabIndex={-1}
-                    >
-                      {group.title}
-                    </h2>
-                    <ul>
-                      {group.names.map((name, i) => (
-                        <li key={name}>
-                          <span className="po-guest-envelope">
-                            <Art
-                              name={`guest-envelope-${name === "You" ? 3 : i}.svg`}
-                              width={82.6546}
-                              height={
-                                i === 0 && groupIndex === 0
-                                  ? 97.7597
-                                  : i === 2
-                                    ? 97.7596
-                                    : 97.7591
-                              }
-                            />
-                          </span>
-                          <span>{name}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  className="po-rsvp-button"
-                  onClick={onReply}
-                >
-                  {submittedAnswer ? "Change RSVP" : "RSVP"}
+            <div className="po-toolbar" hidden={step !== "contents"}>
+              <div className="po-view-toggle" role="group" aria-label="Invitation view">
+                <button type="button" aria-label="Gallery view" aria-pressed={gallery} onClick={() => setGallery(true)}>
+                  <Grid2X2 size={18} aria-hidden="true" /><span>Gallery</span>
                 </button>
-              </section>
-            ) : (
-              <div className="po-items">
+                <button type="button" aria-label="Card shuffle view" aria-pressed={!gallery} onClick={() => setGallery(false)}>
+                  <Layers size={18} aria-hidden="true" /><span>Cards</span>
+                </button>
+              </div>
+              <button type="button" className="po-reply" onClick={onReply}>{submittedAnswer ? "Change RSVP" : "RSVP"}</button>
+            </div>
+            <div className="po-items" key={gallery ? "gallery" : "cards"} inert={step === "opening"}>
                 {labels.map((label, i) => (
                   <div
                     key={i}
@@ -532,7 +427,7 @@ export function PaperOpeningExperience({
                     inert={!gallery && i !== index}
                     style={
                       {
-                        "--po-x": `${(i === index + 1 ? 209 : (i - index) * 350) + drag + swipe.offset / scale}px`,
+                        "--po-x": `${(i === index + 1 ? 209 : (i - index) * 350) + swipe.offset / scale}px`,
                         "--po-y":
                           i > 3
                             ? `${650 + Math.floor((i - 4) / 2) * 235}px`
@@ -560,8 +455,7 @@ export function PaperOpeningExperience({
                   </div>
                 ))}
               </div>
-            )}
-            {!gallery && !showGuests && (
+            {!gallery && (
               <>
                 <div
                   className="po-pagination"

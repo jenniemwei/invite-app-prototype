@@ -1,0 +1,40 @@
+@font-face {
+  font-family: Till DM Sans;
+  src: url("/till-then/dm-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Till Gaegu;
+  src: url("/till-then/gaegu.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Till Instrument;
+  src: url("/till-then/instrument-serif.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+.ps-flow-screen {
+  --till-paper: #f1eee7;
+  --till-olive: #3e5139;
+  --till-ink: #292621;
+  --till-muted: #62594c;
+  --till-line: #dfd2bf;
+  --till-heading: "Till Gaegu", cursive;
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 28px 18px;
+  color: var(--till-ink);
+  background: var(--till-paper);
+  font:
+    400 16px/1.35 "Till DM Sans",
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  outline: none;
+}

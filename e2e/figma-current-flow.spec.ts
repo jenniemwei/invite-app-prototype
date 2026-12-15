@@ -13,7 +13,7 @@ async function basic(page: Page) {
 async function assetsReady(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].map((image) => image.decode()));
+    await Promise.all([...document.images].map((image) => { image.loading = "eager"; return image.decode(); }));
   });
 }
 

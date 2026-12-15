@@ -7,7 +7,7 @@
 .paper-opening {
   --block-ink: #353c31;
   --block-serif: "P.S. Baskervville", Georgia, serif;
-  --block-sans: "P.S. Arimo", Arial, sans-serif;
+  --block-sans: "Till DM Sans", Arial, sans-serif;
   --block-card-radius: 10px;
   position: relative;
   width: 100%;
@@ -481,7 +481,7 @@
   background: #39352f;
   color: white;
   font:
-    17px/22px "P.S. Arimo",
+    17px/22px "Till DM Sans",
     Arial,
     sans-serif;
 }
@@ -776,3 +776,23 @@
 .po-guest-group ul:has(li:nth-child(4)) .po-guest-envelope img { transform: scale(.8); transform-origin: top left; }
 .po-rsvp-status { position: absolute; top: 634px; width: 100%; margin: 0; text-align: center; font: 14px/20px "Till DM Sans", sans-serif; }
 @media(max-height:740px) { .po-rsvp-status { top: 580px; } }
+
+/* Explicit view controls remain visible for pointer, touch, and keyboard use. */
+.paper-opening .po-toolbar { opacity: 1; pointer-events: auto; align-items: center; gap: 12px; }
+.paper-opening .po-toolbar[hidden] { display: none; }
+.paper-opening .po-toolbar button { pointer-events: auto; }
+.po-view-toggle { display: flex; gap: 2px; padding: 3px; background: #eeece6; border-radius: 24px; }
+.paper-opening .po-view-toggle button { width: auto; height: 38px; padding: 0 12px; display: inline-flex; gap: 7px; border-radius: 20px; font: 14px/20px "Till DM Sans",sans-serif; }
+.paper-opening .po-view-toggle button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px #353c3114; }
+.paper-opening .po-toolbar .po-reply { margin: 0 0 0 auto; width: auto; border-radius: 0; padding: 0 4px; font: 14px/20px "Till DM Sans",sans-serif; }
+.paper-opening .po-items { animation: po-view-enter 180ms ease-out both; }
+.paper-opening[data-phase="opening"] .po-items { animation: po-open-settle 1150ms ease-out both; pointer-events: none; }
+.paper-opening[data-gallery="true"] .po-item { transition: none; }
+.paper-opening[data-gallery="false"] .po-item { top: 17%; transform: translate(var(--po-x),185px) rotate(5.72deg); transition: transform 280ms cubic-bezier(.2,.7,.2,1); }
+.paper-opening[data-gallery="false"] .po-item.po-active { transform: translate(var(--po-x),0) rotate(0); }
+.paper-opening .po-canvas[data-dragging="true"] .po-item { transition: none; }
+@keyframes po-view-enter { from { opacity: .65; } to { opacity: 1; } }
+@keyframes po-open-settle { 0%,30% { opacity: 0; transform: translateY(32px); } 85%,100% { opacity: 1; transform: translateY(0); } }
+@media(prefers-reduced-motion:reduce) {
+  .paper-opening .po-items,.paper-opening[data-phase="opening"] .po-items { animation: none; }
+}

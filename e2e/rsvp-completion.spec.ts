@@ -15,7 +15,7 @@ async function reply(page: Page, url = "/demo/open") {
     "data-phase",
     "contents",
   );
-  await page.getByRole("button", { name: "Reply", exact: true }).press("Enter");
+  await page.getByRole("button", { name: /^(RSVP|Change RSVP)$/, exact: true }).press("Enter");
   await expect(page.getByRole("heading", { name: "Your RSVP" })).toBeVisible();
   const badge = page.getByRole("button", { name: "Collapse issues badge" });
   if (await badge.isVisible()) await badge.click();

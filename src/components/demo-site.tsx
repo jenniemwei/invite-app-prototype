@@ -7,7 +7,7 @@ import { ChevronLeft } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { demoInvitationFragment, readInvitation } from "@/lib/demo-invitation";
 import { DemoHost } from "./demo-host";
-import { EnvelopePlayground } from "./envelope-playground";
+import { InvitationExperience } from "./invitation-experience";
 import "./demo-site.css";
 
 import { DemoSketch } from "./demo-art";
@@ -70,7 +70,7 @@ function OpenDemo() {
     );
   }
   return (
-    <EnvelopePlayground key={hash} demo invitation={invitation ?? undefined} />
+    <InvitationExperience key={hash} invitation={invitation ?? undefined} />
   );
 }
 

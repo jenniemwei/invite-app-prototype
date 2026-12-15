@@ -5,13 +5,8 @@ async function open(page: Page) {
   await page.getByRole('button', { name: 'Open invitation from Maya', exact: true }).click();
   await expect(page.locator('.paper-opening')).toHaveAttribute('data-phase', 'contents');
 }
-async function guests(page: Page) {
-  await open(page);
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next view', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Who’s going' })).toBeVisible();
-}
 async function reply(page: Page) {
-  await guests(page);
+  await open(page);
   await page.getByRole('button', { name: 'RSVP', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your RSVP' })).toBeVisible();
 }
@@ -28,9 +23,9 @@ for (const answer of ['Yes', 'No']) {
     await page.getByRole('button', { name: 'Send RSVP', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'RSVP sent' })).toBeVisible();
     await page.getByRole('button', { name: 'View invitation', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Who’s going' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Gallery view', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Change RSVP', exact: true })).toBeVisible();
-    await expect(page.locator('.po-rsvp-status')).toHaveText(`Your RSVP: ${answer === 'Yes' ? 'Going' : 'Can’t make it'}`);
+    await expect(page.locator('.po-canvas')).not.toHaveAttribute('style', /NaN|Infinity/);
   });
 }
 
@@ -59,7 +54,7 @@ test('note, answer changes, decide later and reduced motion preserve the reply',
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await reply(page);
   await page.getByRole('button', { name: 'Decide later', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Who’s going' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Gallery view', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'RSVP', exact: true }).click();
   await page.getByRole('button', { name: 'Yes', exact: true }).click();
   await page.getByRole('button', { name: 'Add to your reply', exact: true }).click();
@@ -77,3 +72,34 @@ test('note, answer changes, decide later and reduced motion preserve the reply',
   const saved = await page.evaluate(() => Object.entries(localStorage).find(([key]) => key.startsWith('ps-rsvp-v1-'))?.[1]);
   expect(JSON.parse(saved!).submitted).toMatchObject({ answer: 'Can’t make it', extras: [{ text: 'Bringing dessert!' }] });
 });
+
+for (const width of [320, 390, 1200]) {
+  test(`gallery and card toggles survive RSVP return at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 900 });
+    await open(page);
+    await expect(page.getByRole('heading', { name: 'Who’s going' })).toHaveCount(0);
+    const gallery = page.getByRole('button', { name: 'Gallery view', exact: true });
+    const cards = page.getByRole('button', { name: 'Card shuffle view', exact: true });
+    await expect(gallery).toHaveAttribute('aria-pressed', 'true');
+    await cards.click();
+    await page.getByRole('button', { name: 'Next view', exact: true }).click();
+    await expect(page.locator('.po-active')).toHaveAttribute('data-item', '1');
+    await gallery.click();
+    await cards.click();
+    await expect(page.locator('.po-active')).toHaveAttribute('data-item', '1');
+    const before = await page.locator('.po-canvas').boundingBox();
+    await page.getByRole('button', { name: 'RSVP', exact: true }).click();
+    await page.getByRole('button', { name: 'Decide later', exact: true }).click();
+    await expect(cards).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.po-active')).toHaveAttribute('data-item', '1');
+    await expect(page.locator('.po-canvas')).not.toHaveAttribute('style', /NaN|Infinity/);
+    const after = await page.locator('.po-canvas').boundingBox();
+    expect(after!.width).toBeCloseTo(before!.width, 1);
+    expect(after!.height).toBeCloseTo(before!.height, 1);
+    await page.getByRole('button', { name: 'Next view', exact: true }).click();
+    await page.getByRole('button', { name: 'Next view', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Your RSVP' })).toBeVisible();
+    await expect(page.getByRole('progressbar', { name: 'Invitation progress' })).toHaveAttribute('aria-valuetext', 'RSVP, step 4 of 4');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

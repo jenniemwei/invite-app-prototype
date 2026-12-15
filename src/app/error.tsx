@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Button } from "@/components/ui";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
@@ -9,9 +10,9 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
         server configuration.
       </p>
       <Button onClick={reset}>Try again</Button>
-      <a href="/host" className="back-link">
-        Return to your events
-      </a>
+      <Link href="/" className="back-link">
+        Return to P.S.
+      </Link>
     </main>
   );
 }

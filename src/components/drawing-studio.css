@@ -113,10 +113,10 @@
 .drawing-undo:disabled {
   opacity: 0.4;
 }
-.ps-host-screen .till-screen:has(.drawing-studio) {
+.ps-host-screen .ps-flow-screen:has(.drawing-studio) {
   gap: 18px;
 }
-.ps-host-screen .till-screen:has(.drawing-studio) h1 {
+.ps-host-screen .ps-flow-screen:has(.drawing-studio) h1 {
   font-size: 24px;
   text-align: center;
   margin: 0;

@@ -5,12 +5,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "P.S. Arimo";
-  src: url("/host-blocks/arimo.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
   font-family: "P.S. Cutive";
   src: url("/host-blocks/cutive.woff2") format("woff2");
   font-weight: 400;

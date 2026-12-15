@@ -1,13 +1,13 @@
 import "./opening-story-progress.css";
 
-const stages = ["Open", "Overview", "Details", "Guests", "RSVP"] as const;
+const stages = ["Open", "Overview", "Details", "RSVP"] as const;
 
 export function OpeningStoryProgress({
   stage,
   progress = 0.5,
   opening = false,
 }: {
-  stage: 0 | 1 | 2 | 3 | 4;
+  stage: 0 | 1 | 2 | 3;
   progress?: number;
   opening?: boolean;
 }) {
@@ -18,9 +18,9 @@ export function OpeningStoryProgress({
       role="progressbar"
       aria-label="Invitation progress"
       aria-valuemin={0}
-      aria-valuemax={5}
+      aria-valuemax={stages.length}
       aria-valuenow={stage + fraction}
-      aria-valuetext={`${stages[stage]}, step ${stage + 1} of 5`}
+      aria-valuetext={`${stages[stage]}, step ${stage + 1} of ${stages.length}`}
       data-stage={stages[stage].toLowerCase()}
       data-opening={opening || undefined}
     >

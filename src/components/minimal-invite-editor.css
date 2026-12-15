@@ -350,7 +350,7 @@
     height: auto;
     min-height: 80dvh;
   }
-  .ps-block-host .ps-host-screen .till-screen {
+  .ps-block-host .ps-host-screen .ps-flow-screen {
     min-height: 80dvh;
   }
   .ps-block-host .ps-block-overlay {

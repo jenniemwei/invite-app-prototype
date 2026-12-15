@@ -12,8 +12,9 @@ export function useSwipeNavigation(onNavigate: (direction: number) => void, enab
     offset,
     handlers: {
       onPointerDownCapture(e: PointerEvent<HTMLElement>) {
-        if (!enabled || !e.isPrimary || e.button !== 0 || interactive(e.target)) return;
+        if (!e.isPrimary || e.button !== 0) return;
         suppressClick.current = false;
+        if (!enabled || interactive(e.target)) return;
         start.current = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, vertical: false };
       },
       onPointerMoveCapture(e: PointerEvent<HTMLElement>) {

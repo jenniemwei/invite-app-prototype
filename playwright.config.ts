@@ -14,7 +14,6 @@ export default defineConfig({
     command: "npm run dev -- --port 3101",
     url: "http://localhost:3101",
     reuseExistingServer: false,
-    env: { DATA_MODE: "local", DEMO_DATA_DIR: ".data-e2e" },
     timeout: 120000,
   },
 });

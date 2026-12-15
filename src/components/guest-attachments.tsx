@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type { DemoExtras } from "@/lib/demo-invitation";
-import { StationeryMarks } from "./stationery-art";
 import { useEffect, useRef, useState } from "react";
 import { type Sticker } from "@/lib/stationery";
 import "./guest-attachments.css";
@@ -12,12 +10,6 @@ export type GuestAttachments = {
   stickers: Sticker[];
   card: "soon" | "thanks" | "because" | null;
   message: string;
-};
-export const emptyAttachments: GuestAttachments = {
-  photo: null,
-  stickers: [],
-  card: null,
-  message: "",
 };
 type Props = {
   value: GuestAttachments;
@@ -156,66 +148,5 @@ export function PhotoAttachment({
         </button>
       )}
     </div>
-  );
-}
-export function AttachmentPreview({
-  value,
-  guest,
-}: {
-  value: GuestAttachments;
-  guest: string;
-}) {
-  if (!value.photo) return null;
-  return (
-    <div className="ps-attachments" aria-label={`Attachments for ${guest}`}>
-      {value.photo && (
-        <figure className="ps-attached-photo">
-          <Image
-            src={value.photo.src}
-            alt={`Photo attached for ${guest}`}
-            width={320}
-            height={280}
-            unoptimized
-          />
-        </figure>
-      )}
-    </div>
-  );
-}
-
-export function hasExtras(extras: DemoExtras) {
-  const { attachments } = extras;
-  return Boolean(
-    extras.note.trim() ||
-    extras.drawing.some((mark) => mark.kind !== "sticker") ||
-    attachments.photo,
-  );
-}
-
-export function DemoExtrasPreview({
-  extras,
-  audience,
-}: {
-  extras: DemoExtras;
-  audience: string;
-}) {
-  return (
-    <>
-      {extras.note.trim() && (
-        <div className="till-note">
-          <p>{extras.note}</p>
-        </div>
-      )}
-      {extras.drawing.length > 0 && (
-        <div
-          role="img"
-          aria-label={`Hand-drawn keepsake for ${audience}`}
-          className="ps-extra-drawing"
-        >
-          <StationeryMarks marks={extras.drawing} />
-        </div>
-      )}
-      <AttachmentPreview value={extras.attachments} guest={audience} />
-    </>
   );
 }

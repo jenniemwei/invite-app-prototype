@@ -47,7 +47,7 @@ import { Button } from "./ui";
 import { artifactLabels, BlockStack, EventBlockCard } from "./demo-block-cards";
 import { AppearanceTools } from "./minimal-invite-editor";
 import { ArtifactSelector, HostSheet } from "./demo-host-sheets";
-import "./till-then-prototype.css";
+import "./ps-foundations.css";
 import "./demo-host-blocks.css";
 import "./minimal-invite-editor.css";
 
@@ -1476,7 +1476,7 @@ export function DemoHost() {
         >
           <main
             id="main"
-            className="till-screen ps-block-host-screen"
+            className="ps-flow-screen ps-block-host-screen"
             data-screen={screen}
             data-guided={
               screen === "basic" ||

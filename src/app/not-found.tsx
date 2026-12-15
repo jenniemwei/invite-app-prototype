@@ -6,8 +6,8 @@ export default function NotFound() {
       <p>
         If you’re opening an invitation, ask your host for the original link.
       </p>
-      <Link className="button secondary" href="/host">
-        Go to your events
+      <Link className="button secondary" href="/">
+        Return to P.S.
       </Link>
     </main>
   );

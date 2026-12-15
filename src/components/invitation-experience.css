@@ -1,0 +1,178 @@
+.env-workbench {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 64px;
+  padding: 36px 24px 64px;
+  background: #fafafa;
+  min-height: calc(100vh - 70px);
+  color: var(--env-ink);
+  font-family: var(--env-font);
+}
+.env-workbench button,
+.env-workbench a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.env-workbench button:focus-visible,
+.env-workbench a:focus-visible {
+  outline: 2px solid #482323;
+  outline-offset: 5px;
+}
+.env-workbench button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.env-timeline {
+  width: 210px;
+  padding-top: 45px;
+  flex-shrink: 0;
+}
+.env-timeline h1 {
+  font:
+    24px/1.2 "Envelope Freight",
+    serif;
+  margin: 0 0 24px;
+}
+.env-reset {
+  border: 0;
+  border-bottom: 1px solid #bbc0b6;
+  background: none;
+  padding: 4px 0;
+  margin-bottom: 24px;
+}
+.env-timeline ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.env-timeline li {
+  margin: 0 0 8px;
+}
+.env-timeline li button {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  opacity: 0.5;
+}
+.env-timeline li button[aria-current] {
+  opacity: 1;
+}
+.env-timeline strong {
+  font-size: 18px;
+  font-weight: 400;
+}
+.env-phone {
+  width: 402px;
+  flex-shrink: 0;
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--env-paper);
+}
+.env-status {
+  height: 43px;
+  padding: 14px 26px 0;
+  display: flex;
+  justify-content: space-between;
+  font:
+    14px/1.4 Arial,
+    sans-serif;
+}
+.env-screen {
+  min-height: 803px;
+  background: var(--env-paper);
+  overflow: hidden;
+  position: relative;
+}
+.env-screen[data-step="contents"],
+.env-screen[data-step="reply"],
+.env-screen[data-step="end"] {
+  background: linear-gradient(var(--env-paper), var(--env-liner));
+}
+.env-screen header {
+  height: 52px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 24px;
+}
+.env-screen header button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: 16px;
+}
+.env-screen section {
+  text-align: center;
+  padding: 30px 24px 24px;
+}
+.env-screen p {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.env-screen small {
+  font-size: 13px;
+}
+.env-home {
+  height: 28px;
+  position: relative;
+  background: var(--env-paper);
+}
+.env-home:after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 4px;
+  background: #30392f;
+  border-radius: 5px;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (max-width: 800px) {
+  .env-workbench {
+    gap: 24px;
+    padding: 24px 12px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .env-timeline {
+    width: min(100%, 402px);
+    padding: 0;
+  }
+  .env-timeline ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .env-timeline strong {
+    font-size: 16px;
+  }
+  .env-timeline li {
+    margin: 0;
+  }
+  .env-timeline h1 {
+    font-size: 20px;
+    margin: 0 0 10px;
+  }
+  .env-reset {
+    margin-bottom: 10px;
+  }
+  .env-phone {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .env-screen * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

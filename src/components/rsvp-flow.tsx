@@ -32,7 +32,7 @@ import { HostSheet } from "./demo-host-sheets";
 import { EditableArtifact } from "./invite-artifact-editor";
 import { ReplyVoiceEditor } from "./reply-voice-editor";
 import { OpeningStoryProgress } from "./opening-story-progress";
-import type { ReplyStep } from "./guest-reply";
+import type { ReplyStep } from "@/lib/demo-rsvp";
 import "./demo-host-blocks.css";
 import "./figma-current-flow.css";
 import "./rsvp-flow.css";
@@ -258,13 +258,11 @@ function newExtra(type: "photo" | "drawing" | "note" | "voice"): ReplyExtra {
 export function RsvpFlow({
   step,
   onStep,
-  onResponse,
   invitation,
   onInvitation,
 }: {
   step: string;
   onStep: (step: ReplyStep) => void;
-  onResponse: (answer: string) => void;
   invitation?: DemoInvitation;
   onInvitation: () => void;
 }) {
@@ -490,7 +488,7 @@ export function RsvpFlow({
         aria-hidden={Boolean(modal) || undefined}
       >
         <OpeningStoryProgress
-          stage={4}
+          stage={3}
           progress={
             confirmed && record.submitted ? 1 : step === "reply" ? 0.5 : 0.75
           }
@@ -546,7 +544,6 @@ export function RsvpFlow({
               drawing={Boolean(selection)}
               onSelect={(answer) => {
                 edit({ answer });
-                onResponse(answer);
                 setSelection(answer);
               }}
               onLater={() => {
