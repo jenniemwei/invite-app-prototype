@@ -2,10 +2,13 @@ import { z } from "zod";
 import { stationerySchema } from "./stationery";
 import { blockColorNames } from "./demo-block-styles";
 
+// Sample copy from the current Figma invitation and note screens.
+export const demoHostName = "Jennie";
+export const demoNote = "Looking forward to seeing everyone <3";
 export const demoEvent = {
-  title: "Maya’s housewarming",
-  date: "Saturday · 7 pm",
-  location: "Maya’s place",
+  title: "Jennie’s Housewarming",
+  date: "Dec 12, 2026 | 2:00 - 3:00 pm",
+  location: "5500 Forbes Ave",
 };
 
 const attachmentsSchema = z.object({

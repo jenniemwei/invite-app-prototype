@@ -221,12 +221,12 @@ function ReplyTray({
             </span>
             <span>
               {type === "photo"
-                ? "Add photo"
+                ? "add photo"
                 : type === "drawing"
-                  ? "Draw doodle"
+                  ? "draw doodle"
                   : type === "note"
-                    ? "Add a note"
-                    : "Voice note"}
+                    ? "add a note"
+                    : "voice note"}
             </span>
           </button>
         ))}

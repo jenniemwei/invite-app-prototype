@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 async function open(page: Page) {
   await page.goto('/demo/open');
-  await page.getByRole('button', { name: 'Open invitation from Maya', exact: true }).click();
+  await page.getByRole('button', { name: 'Open invitation from Jennie', exact: true }).click();
   await expect(page.locator('.paper-opening')).toHaveAttribute('data-phase', 'contents');
 }
 async function reply(page: Page) {

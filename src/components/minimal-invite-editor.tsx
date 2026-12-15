@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { EventBlock } from "@/lib/demo-invitation";
+import { demoEvent, type EventBlock } from "@/lib/demo-invitation";
 import { BlockPalette, BlockSizeChoices } from "./demo-block-controls";
 import { eventColors } from "@/lib/demo-block-styles";
 import "./minimal-invite-editor.css";
@@ -147,11 +147,11 @@ export function AppearanceTools<T extends Appearance>({
                         data-layout={layout}
                       >
                         <span className="ps-mini-title">
-                          {value.title || "Maya’s housewarming"}
+                          {value.title || demoEvent.title}
                         </span>
                         <span className="ps-mini-details">
-                          <span>{value.date || "Saturday · 7 pm"}</span>
-                          <span>{value.location || "Maya’s place"}</span>
+                          <span>{value.date || demoEvent.date}</span>
+                          <span>{value.location || demoEvent.location}</span>
                         </span>
                       </span>
                     </button>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
-import type { ArtifactType } from "@/lib/demo-invitation";
+import { demoNote, type ArtifactType } from "@/lib/demo-invitation";
 
 export function HostSheet({
   children,
@@ -73,9 +73,9 @@ export function HostSheet({
 }
 
 const types = [
-  ["photo", "Photo", "Add a photo"],
-  ["drawing", "Drawing", "Add a drawing"],
-  ["note", "Note", "Add a note"],
+  ["photo", "add photo", "Add a photo"],
+  ["drawing", "draw doodle", "Add a drawing"],
+  ["note", "add notecard", "Add a note"],
 ] as const;
 
 export function ArtifactSelector({
@@ -132,8 +132,7 @@ export function ArtifactSelector({
                 )}
                 {type === "note" && (
                   <span className="ps-tray-note">
-                    Bring a<br />
-                    record.
+                    {demoNote}
                   </span>
                 )}
               </span>

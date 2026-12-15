@@ -12,6 +12,8 @@ import {
 } from "react";
 import {
   demoEvent,
+  demoHostName,
+  demoNote,
   oldExtrasToBlocks,
   type ArtifactBlock,
   type DemoInvitation,
@@ -43,7 +45,7 @@ const sampleBlocks: ArtifactBlock[] = [
     size: "compact",
     photo: {
       src: "/till-then/envelope-style/photo.png",
-      name: "A photo from Maya",
+      name: `A photo from ${demoHostName}`,
     },
     caption: "",
   },
@@ -54,7 +56,7 @@ const sampleBlocks: ArtifactBlock[] = [
     color: "sage",
     size: "compact",
     typeface: "handwritten",
-    text: "P.S. can’t wait to see you.",
+    text: demoNote,
   },
 ];
 
@@ -360,7 +362,7 @@ export function PaperOpeningExperience({
               aria-label={
                 invitation
                   ? `Open invitation for ${invitation.guest}`
-                  : "Open invitation from Maya"
+                  : `Open invitation from ${demoHostName}`
               }
               onClick={() => {
                 if (!suppressClick.current) openInvitation();

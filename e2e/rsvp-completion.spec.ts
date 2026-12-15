@@ -7,7 +7,7 @@ async function reply(page: Page, url = "/demo/open") {
     .getByRole("button", {
       name: url.includes("#invite=")
         ? "Open invitation for Sam"
-        : "Open invitation from Maya",
+        : "Open invitation from Jennie",
       exact: true,
     })
     .press("Enter");

@@ -3,8 +3,8 @@ import { test, expect, type Page } from "@playwright/test";
 async function createEvent(page: Page) {
   await page
     .getByLabel("Event name", { exact: true })
-    .fill("Maya’s housewarming");
-  await page.getByLabel("Location", { exact: true }).fill("Maya’s place");
+    .fill("Jennie’s Housewarming");
+  await page.getByLabel("Location", { exact: true }).fill("5500 Forbes Ave");
   await page
     .getByRole("button", { name: "Date and time", exact: true })
     .click();
